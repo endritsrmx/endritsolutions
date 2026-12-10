@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gesendet – endrIT Solutions</title>
-<style>html,body{margin:0;height:100%;background:#F2F4F4;color:#14102A;font:600 18px system-ui,sans-serif;display:grid;place-items:center}i{display:inline-block;width:10px;height:10px;background:#2DD7EC;margin-right:10px}</style></head>
-<body><p><i></i>Gesendet</p>
-<script>
-(function () {
-  // Im Fenster der Website: Bescheid geben. Direkt geöffnet: zurück zur Startseite.
-  if (window.top === window) { location.replace('./?gesendet=1#kontakt'); return; }
-  try { window.parent.postMessage({ type: 'endrit-form-sent' }, location.origin); } catch (e) {}
-})();
-</script></body></html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gesendet – endrIT Solutions</title>
+  <meta http-equiv="refresh" content="0; url=/?gesendet=1#kontakt">
+  <script>location.replace('/?gesendet=1#kontakt');</script>
+</head>
+<body></body>
+</html>

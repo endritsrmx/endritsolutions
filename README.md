@@ -17,9 +17,10 @@ Kein Build-Schritt, alles liegt lokal: Schriften, GSAP, Lenis. Es wird nichts an
 
 ## Formular
 
-Anfragen gehen wie bisher über FormSubmit an info@endr-it.ch. Beim Senden öffnet sich ein Fenster mit dem
-Captcha von FormSubmit; danach erhält der Kunde automatisch eine Eingangsbestätigung.
-`gesendet.html` meldet der Seite, dass die Anfrage angekommen ist (nicht löschen).
+Anfragen gehen über FormSubmit an info@endr-it.ch. Nach dem Senden löst der Besucher das Captcha
+auf der Seite von FormSubmit und kommt danach hierher zurück (`/?gesendet=1#kontakt`).
+Die automatische Eingangsbestätigung an den Kunden bleibt.
+`gesendet.html` leitet nur noch auf diese Adresse um (nicht löschen).
 
 ## Konzeptprojekte
 

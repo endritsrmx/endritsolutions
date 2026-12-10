@@ -62,13 +62,29 @@
     inner.appendChild(clone);
   }
 
-  /* ======================= Formular (FormSubmit + Captcha-Fenster) ======================= */
+  /* ======================= Formular (FormSubmit, Captcha auf deren Seite) ======================= */
   const form = $('#form');
-  const modal = $('#fsModal'), frame = $('#fsFrame');
   if (form) {
     const status = $('#formStatus');
+    const btn = form.querySelector('[type="submit"]');
     const hid = n => form.querySelector(`input[type=hidden][name="${n}"]`);
-    let armed = false;
+    let statusKey = '';
+
+    function setStatus(key) {
+      statusKey = key || '';
+      status.textContent = statusKey ? I.t(statusKey) : '';
+      status.classList.toggle('is-ok', statusKey === 'okSent');
+    }
+    I.onChange(() => { if (statusKey) setStatus(statusKey); });
+
+    function resetSending() {
+      if (btn) {
+        btn.removeAttribute('aria-busy');
+        if (btn.dataset.i18n) btn.textContent = I.t(btn.dataset.i18n);
+      }
+      if (statusKey === 'sending') setStatus('');
+    }
+
     form.addEventListener('submit', e => {
       const name = form.elements.name.value.trim();
       const email = form.elements.email.value.trim();
@@ -76,48 +92,52 @@
       $$('.is-invalid', form).forEach(x => x.classList.remove('is-invalid'));
       if (!name || !email || !msg) {
         e.preventDefault();
+        resetSending();
         [['name', name], ['email', email], ['message', msg]].forEach(([n, v]) => { if (!v) form.elements[n].classList.add('is-invalid'); });
-        status.textContent = I.t('errEmpty');
+        setStatus('errEmpty');
         (form.querySelector('.is-invalid') || form.elements.name).focus();
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        e.preventDefault(); form.elements.email.classList.add('is-invalid'); form.elements.email.focus();
-        status.textContent = I.t('errMail'); return;
+        e.preventDefault();
+        resetSending();
+        form.elements.email.classList.add('is-invalid');
+        form.elements.email.focus();
+        setStatus('errMail');
+        return;
       }
+      form.elements.name.value = name;
+      form.elements.email.value = email;
+      form.elements.message.value = msg;
       const checked = form.querySelector('input[name="topic"]:checked');
-      hid('service').value = checked ? checked.nextElementSibling.textContent : '';
+      hid('service').value = checked ? checked.nextElementSibling.textContent.trim() : '';
       hid('_replyto').value = email;
-      const first = name.split(' ').filter(Boolean)[0];
+      const first = name.split(/\s+/).filter(Boolean)[0];
       hid('_autoresponse').value = I.t('autoresponse').replace('{n}', first ? ' ' + first : '');
-      hid('_next').value = new URL('gesendet.html', location.href).href;
-      status.textContent = I.t('sending');
-      // Formular schickt normal ins iframe im Fenster, dort erscheint das Captcha von FormSubmit
-      armed = true;
-      modal.classList.add('is-loading');
-      if (!modal.open) modal.showModal();
-      if (lenis) lenis.stop();
+      setStatus('sending');
+      if (btn) {
+        btn.setAttribute('aria-busy', 'true');
+        btn.textContent = I.t('sending');
+      }
     });
-    frame.addEventListener('load', () => { if (armed) modal.classList.remove('is-loading'); });
-    function closeModal(sent) {
-      armed = false;
-      if (modal.open) modal.close();
-      try { frame.src = 'about:blank'; } catch (x) {}
-      if (lenis) lenis.start();
-      if (sent) { form.reset(); status.textContent = I.t('okSent'); }
-      else status.textContent = I.t('capCancel');
-    }
-    $('#fsClose').addEventListener('click', () => closeModal(false));
-    modal.addEventListener('cancel', e => { e.preventDefault(); closeModal(false); });
-    addEventListener('message', e => {
-      if (e.origin !== location.origin || !e.data || e.data.type !== 'endrit-form-sent') return;
-      closeModal(true);
-    });
-    // Rückkehr ohne Fenster (z. B. ohne JavaScript im iframe): ?gesendet=1
-    const q = new URLSearchParams(location.search);
-    if (q.get('gesendet') === '1') {
-      status.textContent = I.t('okSent');
+
+    // Zurück-Taste (bfcache): Ladezustand nicht stehen lassen
+    addEventListener('pageshow', resetSending);
+
+    if (new URLSearchParams(location.search).get('gesendet') === '1') {
+      setStatus('okSent');
       history.replaceState(null, '', location.pathname + '#kontakt');
+      const toKontakt = () => {
+        if (lenis) {
+          lenis.resize();
+          // Meldung in die Mitte, damit sie unter dem fixen Header sichtbar ist
+          lenis.scrollTo(status, { offset: -Math.round(innerHeight * 0.42), immediate: true });
+        } else {
+          status.scrollIntoView({ block: 'center' });
+        }
+      };
+      requestAnimationFrame(toKontakt);
+      addEventListener('load', () => requestAnimationFrame(toKontakt));
     }
   }
   $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
