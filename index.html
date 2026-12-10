@@ -25,7 +25,10 @@
   <link rel="stylesheet" href="css/style.css">
   <script>
     document.documentElement.classList.add('js');
-    try { if (!sessionStorage.getItem('endrit-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on'); } catch (e) {}
+    try {
+      var sent = new URLSearchParams(location.search).get('gesendet') === '1';
+      if (!sent && !sessionStorage.getItem('endrit-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on');
+    } catch (e) {}
   </script>
 </head>
 <body class="page-home">
@@ -182,11 +185,12 @@
             <div><dt data-i18n="reply">Antwort</dt><dd data-i18n="replyV">Meist innert 24 Stunden</dd></div>
           </dl>
 
-          <!-- Versand über FormSubmit (wie bisher): Captcha erscheint im Fenster, Kunde erhält eine Eingangsbestätigung -->
-          <form class="form" id="form" action="https://formsubmit.co/info@endr-it.ch" method="POST" target="fs-frame" accept-charset="UTF-8" novalidate>
+          <!-- Versand über FormSubmit: Captcha auf deren Seite, danach Rückkehr hierher. Kunde erhält eine Eingangsbestätigung. -->
+          <form class="form" id="form" action="https://formsubmit.co/info@endr-it.ch" method="POST" accept-charset="UTF-8" novalidate>
             <input type="hidden" name="_subject" value="Neue Anfrage über endr-it.ch">
             <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://endr-it.ch/gesendet.html">
+            <input type="hidden" name="_captcha" value="true">
+            <input type="hidden" name="_next" value="https://endr-it.ch/?gesendet=1#kontakt">
             <input type="hidden" name="_replyto" value="">
             <input type="hidden" name="_autoresponse" value="">
             <input type="hidden" name="service" value="">
@@ -225,21 +229,6 @@
       </div>
     </section>
   </main>
-
-  <!-- Captcha-Fenster für den Versand -->
-  <dialog class="sheet fs" id="fsModal" aria-labelledby="fsTitle">
-    <div class="fs__head">
-      <div>
-        <h2 class="fs__title" id="fsTitle" data-i18n="capTitle">Kurz bestätigen, dass du kein Roboter bist</h2>
-        <p class="fs__sub" data-i18n="capSub">Ein Klick noch, dann ist deine Anfrage unterwegs.</p>
-      </div>
-      <button class="sheet__close fs__close" type="button" id="fsClose"><span data-i18n="close">Schliessen</span></button>
-    </div>
-    <div class="fs__body">
-      <p class="fs__loading" id="fsLoading"><i class="px px--blink" aria-hidden="true"></i> <span data-i18n="capLoading">Wird geladen …</span></p>
-      <iframe name="fs-frame" id="fsFrame" title="FormSubmit" src="about:blank"></iframe>
-    </div>
-  </dialog>
 
   <footer class="foot">
     <div class="foot__inner wrap">

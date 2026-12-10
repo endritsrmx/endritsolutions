@@ -339,6 +339,13 @@ html:not(.js) .band__list { flex-wrap: wrap; row-gap: 1rem; padding-inline: var(
 .field .is-invalid { border-color: #FFB4A8; }
 .form__end { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .form__status { margin: 0; font-size: .9375rem; max-width: 40ch; }
+.form__status.is-ok { flex-basis: 100%; min-width: 100%; max-width: none; font-weight: 600; line-height: 1.45; }
+.form__status.is-ok::before {
+  content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .55rem;
+  background: var(--cyan); vertical-align: 0.08em;
+}
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn[aria-busy="true"] { cursor: progress; }
 @media (max-width: 860px) { .contact__grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .form__row { grid-template-columns: 1fr; } .form__end .btn { width: 100%; } }
 
@@ -457,15 +464,3 @@ html:not(.js) .band__list { flex-wrap: wrap; row-gap: 1rem; padding-inline: var(
   .band__track { -webkit-mask-image: none; mask-image: none; }
 }
 
-/* ---------- Captcha-Fenster (FormSubmit) ---------- */
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.fs { width: min(560px, calc(100% - 2rem)); }
-.fs__head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.5rem 1.5rem 1rem; border-bottom: 1px solid var(--line); }
-.fs__title { margin: 0; font-size: 1.375rem; line-height: 1.15; font-weight: 800; font-stretch: 108%; }
-.fs__sub { margin: .4rem 0 0; color: var(--muted); font-size: .9375rem; }
-.fs__close { position: static; flex: none; box-shadow: inset 0 0 0 1.5px var(--line); }
-.fs__body { position: relative; height: min(520px, 70dvh); background: #fff; }
-.fs__body iframe { width: 100%; height: 100%; border: 0; display: block; }
-.fs__loading { position: absolute; inset: 0; margin: 0; display: none; place-content: center; grid-auto-flow: column; gap: .6rem; align-items: center; color: var(--muted); }
-.fs.is-loading .fs__loading { display: grid; }
-.fs.is-loading iframe { visibility: hidden; }
