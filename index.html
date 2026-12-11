@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>endrIT Solutions – IT-Support, Websites und Social Media in Buchs AG</title>
+  <title>IT-Support, Websites &amp; Social Media in Buchs AG | endrIT</title>
   <meta name="description" content="IT-Support, Websites und Social-Media-Betreuung für Private und KMU. Vor Ort in Buchs AG oder per Fernwartung, auf Deutsch oder Englisch.">
   <meta name="theme-color" content="#F2F4F4">
   <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -23,6 +23,81 @@
   <meta property="og:locale" content="de_CH">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Strukturierte Daten. FAQ-Texte müssen mit dem sichtbaren Block «Häufige Fragen» übereinstimmen.
+       TODO: priceRange, sobald Preise feststehen. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://endr-it.ch/#business",
+        "name": "endrIT Solutions",
+        "url": "https://endr-it.ch/",
+        "logo": "https://endr-it.ch/icon-512.png",
+        "image": "https://endr-it.ch/og-image.png",
+        "description": "IT-Support, Websites und Social-Media-Betreuung für Private und KMU in Buchs AG und Umgebung. Vor Ort oder per Fernwartung, auf Deutsch oder Englisch.",
+        "email": "info@endr-it.ch",
+        "telephone": "+41797885421",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Trieschweg 39",
+          "postalCode": "5033",
+          "addressLocality": "Buchs",
+          "addressRegion": "AG",
+          "addressCountry": "CH"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 47.39539, "longitude": 8.08037 },
+        "hasMap": "https://maps.app.goo.gl/Fm4p48sNizUD1NKu8",
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "21:00" }
+        ],
+        "areaServed": { "@type": "Place", "name": "Buchs AG und Umgebung" },
+        "founder": { "@id": "https://endr-it.ch/#endrit" },
+        "knowsLanguage": ["de", "en"],
+        "sameAs": ["https://instagram.com/endrit_solutions", "https://maps.app.goo.gl/Fm4p48sNizUD1NKu8"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Leistungen",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IT-Support", "description": "Fehlersuche und Support, Netzwerk und WLAN, Geräte und Software einrichten, Wartung und Updates. Vor Ort oder per Fernwartung." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Webdesign", "description": "Neue Websites und Redesign bestehender Seiten, responsive für Handy, Tablet und Desktop, mit SEO-Grundlagen und einem Jahr Wartung inklusive." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social Media", "description": "Instagram- und TikTok-Profile aufsetzen und verbessern, Posts planen und veröffentlichen, laufende Betreuung." } }
+          ]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://endr-it.ch/#endrit",
+        "name": "Endrit Sermaxhaj",
+        "jobTitle": "Informatiker",
+        "worksFor": { "@id": "https://endr-it.ch/#business" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://endr-it.ch/#website",
+        "url": "https://endr-it.ch/",
+        "name": "endrIT Solutions",
+        "inLanguage": "de-CH",
+        "publisher": { "@id": "https://endr-it.ch/#business" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://endr-it.ch/#faq",
+        "inLanguage": "de-CH",
+        "mainEntity": [
+          { "@type": "Question", "name": "Wo bist du unterwegs?", "acceptedAnswer": { "@type": "Answer", "text": "In Buchs AG und Umgebung, vor Ort bei dir oder per Fernwartung. Bei der Fernwartung schalte ich mich auf deinen Computer dazu, ohne dass ich vorbeikommen muss." } },
+          { "@type": "Question", "name": "Für wen arbeitest du?", "acceptedAnswer": { "@type": "Answer", "text": "Für Private und für KMU. Du hast bei mir eine feste Ansprechperson, vom ersten Anruf bis zum letzten Update." } },
+          { "@type": "Question", "name": "Wobei hilfst du bei IT-Problemen?", "acceptedAnswer": { "@type": "Answer", "text": "Bei Fehlersuche und Support, Netzwerk und WLAN, beim Einrichten von Geräten und Software sowie bei Wartung und Updates. Zum Beispiel, wenn der Computer streikt, das WLAN spinnt oder der Drucker nicht will." } },
+          { "@type": "Question", "name": "Was ist bei einer neuen Website dabei?", "acceptedAnswer": { "@type": "Answer", "text": "Eine Website, die auf Handy, Tablet und Desktop sauber läuft, mit SEO-Grundlagen, damit Google sie findet. Ein Jahr Wartung ist inklusive. Bestehende Seiten gestalte ich auch neu." } },
+          { "@type": "Question", "name": "Übernimmst du auch Instagram und TikTok?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Ich setze Profile auf oder verbessere sie, plane und veröffentliche Posts und betreue deine Kanäle laufend. Gedacht ist das für Betriebe, die gute Arbeit machen, aber keine Zeit für Social Media haben." } },
+          { "@type": "Question", "name": "Wie schnell bekomme ich eine Antwort?", "acceptedAnswer": { "@type": "Answer", "text": "Meist innert 24 Stunden. Du erreichst mich über das Formular, per E-Mail an info@endr-it.ch oder telefonisch unter +41 79 788 54 21." } },
+          { "@type": "Question", "name": "In welchen Sprachen berätst du?", "acceptedAnswer": { "@type": "Answer", "text": "Auf Deutsch oder Englisch." } }
+        ]
+      }
+    ]
+  }
+  </script>
   <script>
     document.documentElement.classList.add('js');
     try { if (!sessionStorage.getItem('endrit-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-on'); } catch (e) {}
@@ -170,6 +245,21 @@
       </div>
     </section>
 
+    <!-- HÄUFIGE FRAGEN (Texte identisch im FAQPage-JSON-LD im <head> pflegen)
+         TODO: Frage «Was kostet es?» ergänzen, sobald Preise bzw. Stundenansatz feststehen. -->
+    <section class="faq wrap" id="fragen" aria-labelledby="faq-title">
+      <h2 class="h2" id="faq-title" data-i18n="faqTitle">Häufige Fragen</h2>
+      <div class="faq__list">
+        <div class="faq__item"><h3 data-i18n="q1">Wo bist du unterwegs?</h3><p data-i18n="a1">In Buchs AG und Umgebung, vor Ort bei dir oder per Fernwartung. Bei der Fernwartung schalte ich mich auf deinen Computer dazu, ohne dass ich vorbeikommen muss.</p></div>
+        <div class="faq__item"><h3 data-i18n="q2">Für wen arbeitest du?</h3><p data-i18n="a2">Für Private und für KMU. Du hast bei mir eine feste Ansprechperson, vom ersten Anruf bis zum letzten Update.</p></div>
+        <div class="faq__item"><h3 data-i18n="q3">Wobei hilfst du bei IT-Problemen?</h3><p data-i18n="a3">Bei Fehlersuche und Support, Netzwerk und WLAN, beim Einrichten von Geräten und Software sowie bei Wartung und Updates. Zum Beispiel, wenn der Computer streikt, das WLAN spinnt oder der Drucker nicht will.</p></div>
+        <div class="faq__item"><h3 data-i18n="q4">Was ist bei einer neuen Website dabei?</h3><p data-i18n="a4">Eine Website, die auf Handy, Tablet und Desktop sauber läuft, mit SEO-Grundlagen, damit Google sie findet. Ein Jahr Wartung ist inklusive. Bestehende Seiten gestalte ich auch neu.</p></div>
+        <div class="faq__item"><h3 data-i18n="q5">Übernimmst du auch Instagram und TikTok?</h3><p data-i18n="a5">Ja. Ich setze Profile auf oder verbessere sie, plane und veröffentliche Posts und betreue deine Kanäle laufend. Gedacht ist das für Betriebe, die gute Arbeit machen, aber keine Zeit für Social Media haben.</p></div>
+        <div class="faq__item"><h3 data-i18n="q6">Wie schnell bekomme ich eine Antwort?</h3><p data-i18n="a6">Meist innert 24 Stunden. Du erreichst mich über das Formular, per E-Mail an info@endr-it.ch oder telefonisch unter +41 79 788 54 21.</p></div>
+        <div class="faq__item"><h3 data-i18n="q7">In welchen Sprachen berätst du?</h3><p data-i18n="a7">Auf Deutsch oder Englisch.</p></div>
+      </div>
+    </section>
+
     <!-- KONTAKT -->
     <section class="contact" id="kontakt" aria-labelledby="contact-title">
       <div class="wrap">
@@ -178,7 +268,8 @@
           <dl class="contact__facts">
             <div><dt data-i18n="mail">E-Mail</dt><dd><a href="mailto:info@endr-it.ch">info@endr-it.ch</a></dd></div>
             <div><dt data-i18n="phone">Telefon</dt><dd><a href="tel:+41797885421">+41 79 788 54 21</a></dd></div>
-            <div><dt data-i18n="where">Standort</dt><dd><a href="https://maps.google.com/?q=5033+Buchs+AG" target="_blank" rel="noopener">5033 Buchs AG</a></dd></div>
+            <div><dt data-i18n="where">Standort</dt><dd><a href="https://maps.app.goo.gl/Fm4p48sNizUD1NKu8" target="_blank" rel="noopener">5033 Buchs AG</a></dd></div>
+            <div><dt data-i18n="hours">Erreichbar</dt><dd data-i18n="hoursV">Mo–So, 7–21 Uhr</dd></div>
             <div><dt data-i18n="reply">Antwort</dt><dd data-i18n="replyV">Meist innert 24 Stunden</dd></div>
           </dl>
 
@@ -247,7 +338,7 @@
       <p class="foot__copy">© <span class="year">2026</span> endrIT Solutions, Endrit Sermaxhaj, 5033 Buchs AG</p>
       <nav class="foot__nav" aria-label="Footer">
         <a href="https://instagram.com/endrit_solutions" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://maps.google.com/?q=endrIT+Solutions+Buchs+AG" target="_blank" rel="noopener" data-i18n="review">Bewertung schreiben</a>
+        <a href="https://maps.app.goo.gl/Fm4p48sNizUD1NKu8" target="_blank" rel="noopener" data-i18n="review">Bewertung schreiben</a>
         <a href="datenschutz.html" data-i18n="legal">Datenschutz &amp; Impressum</a>
       </nav>
     </div>

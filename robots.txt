@@ -1,0 +1,22 @@
+# robots.txt für endr-it.ch
+
+# Alle Suchmaschinen (Googlebot, Bingbot usw.) dürfen die ganze Website crawlen.
+# gesendet.html ist absichtlich nicht gesperrt: Sie trägt selbst «noindex», das Google nur sieht, wenn die Seite crawlbar ist.
+User-agent: *
+Allow: /
+
+# KI-Suche: ausdrücklich erlaubt, damit ChatGPT, Perplexity und Claude die Seite finden und mit Link zitieren können.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# KI-Training (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended): derzeit erlaubt, wie bisher.
+# TODO: Entscheiden, ob Trainings-Crawler gesperrt werden sollen. Falls ja, pro Bot einen Block ergänzen, z. B.:
+# User-agent: GPTBot
+# Disallow: /
+
+Sitemap: https://endr-it.ch/sitemap.xml
