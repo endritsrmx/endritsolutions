@@ -1,2 +1,9 @@
 .DS_Store
 Thumbs.db
+
+# Interne Planungsdokumente, nicht auf endr-it.ch veröffentlichen
+docs/
+hallmark-log.json
+salt
+.hallmark/
+.claude/

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Salon Scheitel, Coiffeur in Bern: Preise, Team, Termin online</title>
+<meta name="description" content="Salon Scheitel ist ein fiktiver Coiffeur in Bern: Preisliste für Damen und Herren, freie Termine online, das Team. Eine Konzept-Demo von endrIT Solutions.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="mast">
+  <div class="container mast__in">
+    <a class="wordmark" href="#main" aria-label="Salon Scheitel, zum Anfang">Salon Scheitel</a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="mast__links">
+        <li><a href="#termine">Termine</a></li>
+        <li><a href="#preise">Preise</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#zeiten">Öffnungszeiten</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-head">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-head">Gut geschnitten, mitten in Bern.</h1>
+        <p class="lead">Schnitt, Farbe und Pflege für Damen und Herren, online buchbar.</p>
+        <div class="hero__act">
+          <a class="btn btn--primary" href="#termine">Termin buchen</a>
+          <a class="btn" href="#preise">Preise ansehen</a>
+        </div>
+      </div>
+      <figure class="hero__photo photo" data-slot="hero" data-alt="Der Salon: Stühle, Spiegel und Holzboden bei Tageslicht">
+        <img src="img/salon.webp" width="1600" height="1470" alt="Heller Salon mit braunen Lederstühlen, hohen Spiegeln und Holzboden" fetchpriority="high" style="object-position: 40% 60%">
+      </figure>
+    </div>
+  </section>
+
+  <section class="book" id="termine" aria-labelledby="termine-head">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="termine-head">Die nächsten freien Termine</h2>
+        <p class="lead">Behandlung, Tag und Zeit wählen. Wir halten dir den Platz.</p>
+        <p class="note">Absagen bis 24 Stunden vorher kostenlos.</p>
+      </div>
+
+      <form class="picker well" data-demo="die Terminbuchung" novalidate>
+        <fieldset class="seg">
+          <legend>Behandlung</legend>
+          <input type="radio" name="art" id="a1" value="Damenschnitt" checked><label for="a1">Damenschnitt</label>
+          <input type="radio" name="art" id="a2" value="Herrenschnitt"><label for="a2">Herrenschnitt</label>
+          <input type="radio" name="art" id="a3" value="Farbe"><label for="a3">Farbe</label>
+        </fieldset>
+
+        <fieldset class="seg days" data-days>
+          <legend>Tag</legend>
+          <input type="radio" name="tag" id="d1" value="Dienstag" checked><label for="d1">Di</label>
+          <input type="radio" name="tag" id="d2" value="Mittwoch"><label for="d2">Mi</label>
+          <input type="radio" name="tag" id="d3" value="Donnerstag"><label for="d3">Do</label>
+          <input type="radio" name="tag" id="d4" value="Freitag"><label for="d4">Fr</label>
+          <input type="radio" name="tag" id="d5" value="Samstag"><label for="d5">Sa</label>
+        </fieldset>
+
+        <fieldset class="slots" data-slots>
+          <legend>Zeit</legend>
+          <div class="slots__grid">
+            <button type="button" class="slot" aria-pressed="false">09.00 <span class="tag tag--in">frei</span></button>
+            <button type="button" class="slot" disabled>10.00 <span class="tag tag--out">besetzt</span></button>
+            <button type="button" class="slot" aria-pressed="false">11.00 <span class="tag tag--in">frei</span></button>
+            <button type="button" class="slot" disabled>13.30 <span class="tag tag--out">besetzt</span></button>
+            <button type="button" class="slot" aria-pressed="false">14.30 <span class="tag tag--in">frei</span></button>
+            <button type="button" class="slot" aria-pressed="false">15.30 <span class="tag tag--in">frei</span></button>
+            <button type="button" class="slot" disabled>16.30 <span class="tag tag--out">besetzt</span></button>
+            <button type="button" class="slot" aria-pressed="false">17.30 <span class="tag tag--in">frei</span></button>
+          </div>
+        </fieldset>
+
+        <div class="picker__foot">
+          <p class="picker__sum" data-sum>Noch keine Zeit gewählt.</p>
+          <button class="btn btn--primary" type="submit">Termin anfragen</button>
+        </div>
+        <p class="picker__help" aria-live="polite" data-help></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="prices" id="preise" aria-labelledby="preise-head">
+    <div class="container split split--prices">
+      <div class="split__text">
+        <h2 id="preise-head">Was ein Schnitt kostet</h2>
+        <div class="tabs" role="tablist" aria-label="Preisliste">
+          <button type="button" role="tab" id="t-damen" aria-controls="p-damen" aria-selected="true">Damen</button>
+          <button type="button" role="tab" id="t-herren" aria-controls="p-herren" aria-selected="false" tabindex="-1">Herren</button>
+        </div>
+        <p class="note">Preise in CHF, inklusive Waschen und Beratung.</p>
+      </div>
+
+      <div class="pricelists">
+        <table class="ruled" role="tabpanel" id="p-damen" aria-labelledby="t-damen">
+          <caption class="visually-hidden">Preise Damen</caption>
+          <thead><tr><th scope="col">Behandlung</th><th scope="col">Dauer</th><th scope="col" class="r">Preis</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Schneiden und Föhnen, kurz</th><td class="num">45 Min.</td><td class="num r">89</td></tr>
+            <tr><th scope="row">Schneiden und Föhnen, lang</th><td class="num">60 Min.</td><td class="num r">109</td></tr>
+            <tr><th scope="row">Föhnen und Styling</th><td class="num">30 Min.</td><td class="num r">49</td></tr>
+            <tr><th scope="row">Farbe am Ansatz</th><td class="num">75 Min.</td><td class="num r">ab 79</td></tr>
+            <tr><th scope="row">Balayage</th><td class="num">150 Min.</td><td class="num r">ab 189</td></tr>
+          </tbody>
+        </table>
+        <table class="ruled" role="tabpanel" id="p-herren" aria-labelledby="t-herren">
+          <caption class="visually-hidden">Preise Herren</caption>
+          <thead><tr><th scope="col">Behandlung</th><th scope="col">Dauer</th><th scope="col" class="r">Preis</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Schnitt mit Schere</th><td class="num">30 Min.</td><td class="num r">52</td></tr>
+            <tr><th scope="row">Schnitt mit Maschine</th><td class="num">20 Min.</td><td class="num r">38</td></tr>
+            <tr><th scope="row">Bart in Form</th><td class="num">20 Min.</td><td class="num r">25</td></tr>
+            <tr><th scope="row">Schnitt und Bart</th><td class="num">45 Min.</td><td class="num r">72</td></tr>
+            <tr><th scope="row">Kinder bis 12</th><td class="num">20 Min.</td><td class="num r">32</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="team" aria-labelledby="team-head">
+    <div class="container team__in">
+      <div>
+        <h2 id="team-head">Wer bei uns die Schere hält</h2>
+        <ul class="people">
+          <li><b>Livia</b><span>Inhaberin. Schnitte und Balayage.</span><span class="tag tag--in">heute frei</span></li>
+          <li><b>Nora</b><span>Farbe, Locken, alles mit Volumen.</span><span class="tag tag--out">ab Mittwoch</span></li>
+          <li><b>Dario</b><span>Herrenschnitte, Bart, Kinder.</span><span class="tag tag--in">heute frei</span></li>
+          <li><b>Mia</b><span>Lernende im zweiten Jahr. Föhnen und Pflege.</span><span class="tag tag--out">ab Donnerstag</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours" id="zeiten" aria-labelledby="zeiten-head">
+    <div class="container split split--hours">
+      <div class="split__text">
+        <h2 id="zeiten-head">Wann wir da sind</h2>
+        <div class="hours__contact">
+          <p class="lead">Salon Scheitel, Bern.<br>Telefon <a href="tel:+41310000000">031 000 00 00</a></p>
+          <a class="btn btn--primary" href="#termine">Termin buchen</a>
+        </div>
+      </div>
+      <table class="ruled week">
+        <caption class="visually-hidden">Öffnungszeiten</caption>
+        <thead><tr><th scope="col">Tag</th><th scope="col">Offen</th></tr></thead>
+        <tbody>
+          <tr data-day="2"><th scope="row">Dienstag</th><td class="num">9 bis 18.30 Uhr</td></tr>
+          <tr data-day="3"><th scope="row">Mittwoch</th><td class="num">9 bis 18.30 Uhr</td></tr>
+          <tr data-day="4"><th scope="row">Donnerstag</th><td class="num">9 bis 20 Uhr</td></tr>
+          <tr data-day="5"><th scope="row">Freitag</th><td class="num">9 bis 18.30 Uhr</td></tr>
+          <tr data-day="6"><th scope="row">Samstag</th><td class="num">8 bis 15 Uhr</td></tr>
+          <tr data-day="0 1"><th scope="row">Sonntag und Montag</th><td>geschlossen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p class="foot__sign">Bis bald im Salon.<br><span>Livia und das Team</span></p>
+    <div class="foot__meta">
+      <p>Salon Scheitel ist eine fiktive Marke. Name, Team und Preise sind Beispielinhalte.</p>
+      <p class="foot__credits" data-credits>Fotos: <a href="https://commons.wikimedia.org/wiki/File:Hair_salon_-_Arlington,_MA.jpg">Daderot</a> / Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0</a>. Zugeschnitten und verkleinert.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" data-dock>
+  <div class="container dock__in">
+    <p><span class="tag tag--in">frei</span> <span data-next>Freie Termine ab Dienstag</span></p>
+    <a class="btn btn--primary" href="#termine">Termin buchen</a>
+  </div>
+</div>
+
+
+<div class="demo-band" role="note">Konzept-Demo von endrIT Solutions · fiktive Marke <a href="https://endr-it.ch/projekte.html">Zu endr-it.ch</a></div>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="main.js"></script>
+</body>
+</html>

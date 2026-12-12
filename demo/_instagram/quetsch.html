@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quetsch · Social-Media-Mockup (Konzept, fiktive Marke)</title>
+<!-- Arbeitsdatei für die Portfolio-Bilder assets/projekte/quetsch-ig-1.webp und -ig-2.webp.
+     Nicht verlinkt. Konzept von endrIT Solutions, fiktive Marke. Oberfläche nachempfunden, ohne Logo der Plattform. -->
+<link rel="stylesheet" href="ig.css">
+<style>
+
+@font-face { font-family: "Anton"; src: url("../quetsch/fonts/anton-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Public Sans"; src: url("../quetsch/fonts/public-sans-600.woff2") format("woff2"); font-weight: 600; }
+:root {
+  --paper: oklch(13% 0.01 60); --ink: oklch(95% 0.014 85); --muted: oklch(70% 0.016 65);
+  --red: oklch(56% 0.228 28); --red-t: oklch(64% 0.22 28);
+  --canvas: var(--red);
+  --wm-font: 400 520px/1 "Anton", sans-serif; --wm-color: oklch(52.5% 0.215 28); --wm-case: uppercase;
+  --ui-bg: #000; --ui-fg: #f5f5f5; --ui-muted: #a8a8a8; --ui-line: #2a2a2a; --ui-btn: #262626; --ui-link: #e0f1ff;
+  --ring: var(--red); --brand: var(--red); --brand-ink: #fff; --brand-dot: #f5f5f5;
+  --hl-bg: var(--red); --hl-fg: var(--ink);
+}
+.art { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 30px; font-family: "Anton", sans-serif; text-transform: uppercase; line-height: 0.9; }
+.q-red { background: var(--red); color: var(--ink); }
+.q-black { background: var(--paper); color: var(--red-t); }
+.q-cream { background: var(--ink); color: var(--paper); }
+.q-photo { padding: 0; background: var(--paper); }
+.q-kicker { font: 600 26px/1 "Public Sans", sans-serif; letter-spacing: 0.06em; margin-bottom: 18px; padding-right: 60px; }
+.q-kicker--dark { color: var(--red); }
+.q-big { font-size: 96px; letter-spacing: 0.005em; }
+.q-big--dark { color: var(--paper); font-size: 88px; margin-top: auto; }
+.q-price { margin-top: auto; align-self: flex-end; font-size: 62px; background: var(--paper); color: var(--ink); padding: 8px 14px 4px; }
+.q-red .q-big { font-size: 86px; }
+.q-huge { font-size: 230px; line-height: 0.82; letter-spacing: -0.01em; }
+.q-huge--cream { color: var(--ink); }
+.q-mid { font-size: 56px; color: var(--ink); margin-top: auto; }
+.q-red .q-mid { margin-top: 0; }
+.q-nums { font-size: 150px; color: var(--paper); margin-top: auto; letter-spacing: 0.02em; }
+.q-small { font: 600 30px/1.15 "Public Sans", sans-serif; text-transform: none; margin-top: 14px; }
+.q-small--dark { color: var(--paper); }
+.q-small--muted { color: var(--muted); margin-top: auto; }
+.q-red-t { color: var(--red); }
+.q-black .q-red-t { color: var(--red-t); }
+.q-tag { position: absolute; left: 0; bottom: 28px; background: var(--red); color: var(--ink); font-size: 42px; padding: 14px 22px 10px 30px; }
+.q-post { position: absolute; inset: 0; background: var(--paper); }
+.q-post img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.q-post__chip { position: absolute; top: 18px; left: 18px; background: var(--paper); color: var(--ink); font: 600 14px/1 "Public Sans", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; padding: 9px 12px; }
+.q-post__block { position: absolute; left: 0; bottom: 0; background: var(--red); color: var(--ink); padding: 18px 22px 18px; }
+.q-post__big { font: 400 50px/1.12 "Anton", sans-serif; text-transform: uppercase; }
+.q-post__sub { font: 600 15px/1.3 "Public Sans", sans-serif; margin-top: 10px; }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V20.5h-5.5v-6h-6v6H3.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7.5v9M7.5 12h9"/></g></symbol>
+<symbol id="i-reels" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10 8.6v6.8l5.6-3.4z" fill="currentColor"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.6-9.3-9.2C1.6 7.6 3.8 4.6 7 4.6c2.2 0 3.6 1.3 5 3.1 1.4-1.8 2.8-3.1 5-3.1 3.2 0 5.4 3 4.3 6.4-1.7 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.6 15.6A8.8 8.8 0 1 0 17 19.4l3.9 1.3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 3 10.2l7.4 2.9L21.5 3l-6.6 17.8-3.5-7.7"/><path d="m10.4 13.1 4.2-4.1"/></g></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M5.5 3.5h13v17L12 15l-6.5 5.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M6.5 20c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/></g></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6h17M3.5 12h17M3.5 18h17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></g></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.2-1.2"/></g></symbol>
+<symbol id="i-adduser" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c.6-3.6 3.4-5.6 7-5.6 1.4 0 2.6.3 3.7.8M18.5 13v7M15 16.5h7"/></g></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-signal" viewBox="0 0 18 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></symbol>
+<symbol id="i-wifi" viewBox="0 0 16 12"><g fill="currentColor"><path d="M8 2.6c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.8 10.8 0 0 0 8 .8 10.8 10.8 0 0 0 .5 3.8l1.2 1.3A9 9 0 0 1 8 2.6z"/><path d="M8 6.2c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4.4c-1.8 0-3.5.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4z"/><path d="M8 9.8c.5 0 .9.2 1.2.5L8 11.6l-1.2-1.3c.3-.3.7-.5 1.2-.5z"/></g></symbol>
+<symbol id="i-battery" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="currentColor" opacity=".45"/></symbol>
+<symbol id="i-carousel" viewBox="0 0 24 24"><g fill="currentColor"><path d="M7 2h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3V5H7a1 1 0 0 1 0 0z" opacity=".9"/><rect x="2" y="6" width="15" height="16" rx="3"/></g></symbol>
+</defs></svg>
+<section class="canvas" id="ig-1">
+  <div class="wm" aria-hidden="true">QUETSCH</div>
+  <div class="phone phone--tall"><div class="screen">
+    <div class="status"><span>9:41</span><span class="status__icons"><svg width="18" height="12"><use href="#i-signal"/></svg><svg width="16" height="12"><use href="#i-wifi"/></svg><svg width="27" height="13"><use href="#i-battery"/></svg></span></div>
+    <div class="topbar">
+      <div class="topbar__handle"><svg width="24" height="24"><use href="#i-back"/></svg><span style="margin-left:8px">quetsch.zh</span></div>
+      <div class="topbar__icons"><svg width="24" height="24"><use href="#i-more"/></svg></div>
+    </div>
+    <div class="head">
+      <div class="ring"><div class="avatar"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="oklch(13% 0.01 60)"/><text x="50" y="59" text-anchor="middle" font-family="Anton" font-size="27" fill="oklch(95% 0.014 85)" letter-spacing="0.3">QUETSCH</text><rect x="21" y="66" width="58" height="2.6" fill="oklch(95% 0.014 85)"/><rect x="21" y="70.5" width="58" height="2.6" fill="oklch(56% 0.228 28)"/></svg></div></div>
+      <div class="head__right">
+        <div class="head__name">Quetsch Smashburger</div>
+        <div class="stats">
+          <div class="stat"><b>146</b><span>Beiträge</span></div>
+          <div class="stat"><b>3’812</b><span>Follower</span></div>
+          <div class="stat"><b>187</b><span>Gefolgt</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="bio">
+      <div class="bio__cat">Burgerrestaurant</div>
+      <div>Platt gedrückt. Knusprig am Rand.</div><div>Smashburger aus Zürich, zum Abholen oder geliefert.</div><div>Di bis So · Lieferung in die Kreise 3, 4 und 5</div>
+      <div class="bio__link"><svg width="14" height="14"><use href="#i-link"/></svg><span>endr-it.ch/demo/quetsch</span></div>
+    </div>
+    <div class="buttons">
+      <div class="btn btn--main">Folgen</div>
+      <div class="btn">Nachricht</div>
+      <div class="btn">Bestellen</div>
+      <div class="btn btn--icon"><svg width="17" height="17"><use href="#i-adduser"/></svg></div>
+    </div>
+    <div class="highlights">
+      <div class="hl"><div class="hl__ring"><div class="hl__cover"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11a7.5 5.5 0 0 1 15 0z"/><path d="M3.5 14.5h17"/><path d="M4.5 17.5h15l-1.5 2.5H6z"/></svg></div></div><div class="hl__label">Karte</div></div><div class="hl"><div class="hl__ring"><div class="hl__cover"><svg width="34" height="20" viewBox="0 0 34 20"><text x="17" y="17" text-anchor="middle" font-family="Anton" font-size="18" fill="currentColor">NEU</text></svg></div></div><div class="hl__label">Neu</div></div><div class="hl"><div class="hl__ring"><div class="hl__cover"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5h8"/><path d="M12 4.5v6"/><path d="M5 10.5h14v3.5H5z"/><path d="M3 19.5h18"/><path d="M7 17h10"/></svg></div></div><div class="hl__label">Presse</div></div><div class="hl"><div class="hl__ring"><div class="hl__cover"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5 9.5 9h6l2.5 7.5"/><path d="M9.5 9 12 16.5h3.5"/><path d="M14 6h3l-1.5 3"/></svg></div></div><div class="hl__label">Lieferung</div></div><div class="hl"><div class="hl__ring"><div class="hl__cover"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></div></div><div class="hl__label">Zeiten</div></div><div class="hl"><div class="hl__ring"><div class="hl__cover"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8c-3 3-3.5 8-1 11 4 .5 9-3 10.5-9.5L15 8z"/><path d="M15 8c0-2 1-3.5 3-4"/></svg></div></div><div class="hl__label">Scharf</div></div>
+    </div>
+    <div class="tabs">
+      <div class="tab is-on"><svg width="24" height="24"><use href="#i-grid"/></svg></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-reels"/></svg></div>
+      <div class="tab"><svg width="24" height="24"><use href="#i-tag"/></svg></div>
+    </div>
+    <div class="grid">
+      <div class="tile"><div class="art q-red"><div class="q-kicker">Ab heute</div><div class="q-big">Scharf<br>ist<br>zurück.</div><div class="q-price">19.50</div></div><span class="tile__badge"><svg width="18" height="18"><use href="#i-carousel"/></svg></span></div>
+      <div class="tile"><img src="../quetsch/img/burger-nah.webp" alt="" style="object-position:50% 45%;"></div>
+      <div class="tile"><div class="art q-black"><div class="q-huge">10</div><div class="q-mid">Sekunden<br>unter der Presse</div></div></div>
+      <div class="tile"><img src="../quetsch/img/platte-pressen.webp" alt="" style="object-position:55% 50%;"><span class="tile__badge"><svg width="18" height="18"><use href="#i-reels"/></svg></span></div>
+      <div class="tile"><div class="art q-cream"><div class="q-kicker q-kicker--dark">Wochenende</div><div class="q-big q-big--dark">Fr + Sa<br><span class="q-red-t">bis 24 Uhr</span></div><div class="q-small q-small--dark">Der Grill bleibt heiss.</div></div></div>
+      <div class="tile"><div class="art q-photo"><img src="../quetsch/img/burger-pommes.webp" alt="" style="position:absolute;width:260%;left:-152%;top:-62%"><div class="q-tag">Dünn. Zweimal<br>frittiert.</div></div></div>
+      <div class="tile"><div class="art q-red"><div class="q-mid">Wir liefern<br>in die Kreise</div><div class="q-nums">3·4·5</div><div class="q-small">ca. 30 Min. · ab CHF 25</div></div></div>
+      <div class="tile"><img src="../quetsch/img/platte-wenden.webp" alt="" style="object-position:35% 50%;"></div>
+      <div class="tile"><div class="art q-black"><div class="q-huge q-huge--cream">80<span class="q-red-t">G</span></div><div class="q-small q-small--muted">Rindfleisch aus dem Zürcher Oberland, jeden Morgen gerollt.</div></div></div>
+      <div class="tile"><img src="../quetsch/img/burger-pommes.webp" alt="" style="object-position:22% 50%;"></div>
+      <div class="tile"><div class="art q-cream"><div class="q-big q-big--dark">Montag<br><span class="q-red-t">Ruhetag.</span></div><div class="q-small q-small--dark">Ab Dienstag 11.30 wieder heiss.</div></div></div>
+      <div class="tile"><div class="art q-photo"><img src="../quetsch/img/burger-nah.webp" alt="" style="position:absolute;width:190%;left:-48%;top:-62%"></div></div>
+    </div>
+    <div class="nav"><svg width="26" height="26"><use href="#i-home"/></svg><svg width="26" height="26"><use href="#i-search"/></svg><svg width="26" height="26"><use href="#i-plus"/></svg><svg width="26" height="26"><use href="#i-reels"/></svg><div class="nav__me"><div class="avatar"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="oklch(13% 0.01 60)"/><text x="50" y="59" text-anchor="middle" font-family="Anton" font-size="27" fill="oklch(95% 0.014 85)" letter-spacing="0.3">QUETSCH</text><rect x="21" y="66" width="58" height="2.6" fill="oklch(95% 0.014 85)"/><rect x="21" y="70.5" width="58" height="2.6" fill="oklch(56% 0.228 28)"/></svg></div></div></div>
+  </div></div>
+</section>
+<section class="canvas" id="ig-2">
+  <div class="wm" aria-hidden="true">QUETSCH</div>
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span class="status__icons"><svg width="18" height="12"><use href="#i-signal"/></svg><svg width="16" height="12"><use href="#i-wifi"/></svg><svg width="27" height="13"><use href="#i-battery"/></svg></span></div>
+    <div class="topbar">
+      <div class="topbar__handle"><svg width="24" height="24"><use href="#i-back"/></svg><span style="margin-left:8px;font-size:17px">Beiträge</span></div>
+      <div class="topbar__icons"></div>
+    </div>
+    <div class="post__head">
+      <div class="post__av"><div class="avatar"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="oklch(13% 0.01 60)"/><text x="50" y="59" text-anchor="middle" font-family="Anton" font-size="27" fill="oklch(95% 0.014 85)" letter-spacing="0.3">QUETSCH</text><rect x="21" y="66" width="58" height="2.6" fill="oklch(95% 0.014 85)"/><rect x="21" y="70.5" width="58" height="2.6" fill="oklch(56% 0.228 28)"/></svg></div></div>
+      <div class="post__who"><b>quetsch.zh</b><span>Zürich</span></div>
+      <svg width="22" height="22"><use href="#i-more"/></svg>
+    </div>
+    <div class="post__media"><div class="q-post"><img src="../quetsch/img/burger-nah.webp" alt=""><div class="q-post__chip">Neu · CHF 19.50</div><div class="q-post__block"><div class="q-post__big">Scharf<br>ist zurück.</div><div class="q-post__sub">Zwei Patties, Jalapeños, Pepper-Jack.</div></div></div><span class="post__count">1/3</span></div>
+    <div class="post__bar">
+      <svg width="26" height="26"><use href="#i-heart"/></svg><svg width="25" height="25"><use href="#i-comment"/></svg><svg width="25" height="25"><use href="#i-send"/></svg>
+      <div class="dots"><i class="on"></i><i></i><i></i></div>
+      <span class="push"><svg width="25" height="25"><use href="#i-bookmark"/></svg></span>
+    </div>
+    <div class="post__txt">
+      <p><b>Gefällt 412 Mal</b></p>
+      <p><b>quetsch.zh</b> Der Scharfe ist wieder da. Zwei Patties, Jalapeños, Pfeffer-Mayo und Pepper-Jack, bis Ende Monat. Bestellen kannst du über den Link im Profil, oder du kommst einfach vorbei.</p>
+      <p class="post__muted">Alle 38 Kommentare ansehen</p>
+      <p class="post__date">vor 2 Stunden</p>
+    </div>
+    <div class="nav"><svg width="26" height="26"><use href="#i-home"/></svg><svg width="26" height="26"><use href="#i-search"/></svg><svg width="26" height="26"><use href="#i-plus"/></svg><svg width="26" height="26"><use href="#i-reels"/></svg><div class="nav__me"><div class="avatar"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="oklch(13% 0.01 60)"/><text x="50" y="59" text-anchor="middle" font-family="Anton" font-size="27" fill="oklch(95% 0.014 85)" letter-spacing="0.3">QUETSCH</text><rect x="21" y="66" width="58" height="2.6" fill="oklch(95% 0.014 85)"/><rect x="21" y="70.5" width="58" height="2.6" fill="oklch(56% 0.228 28)"/></svg></div></div></div>
+  </div></div>
+</section>
+<footer class="ig-credits">
+  <p>Konzept-Mockup von endrIT Solutions · Quetsch ist eine fiktive Marke, Beispielinhalte.</p>
+  <p>Fotos: <a href="https://commons.wikimedia.org/wiki/File:Smashburger_close.jpg">Kamil</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Smashburger_with_fries.jpg">Kamil</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Smashburger_03.jpg">Kamil</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Turned_smashburgers_(colour_balance_and_level_adjusted).jpg">Kamil</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Alle Wikimedia Commons, bearbeitet (zugeschnitten und verkleinert).</p>
+</footer>
+</body>
+</html>

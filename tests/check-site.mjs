@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+// Prüfskript für endr-it.ch (ohne Abhängigkeiten): node tests/check-site.mjs [--only <check>]
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const abs = (p) => path.join(ROOT, p);
+const read = (p) => fs.readFileSync(abs(p), 'utf8');
+const exists = (p) => fs.existsSync(abs(p));
+const BAND_TEXT = 'Konzept-Demo von endrIT Solutions · fiktive Marke';
+
+function walk(dir, test) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(full, test));
+    else if (test(full)) out.push(full);
+  }
+  return out;
+}
+const rel = (f) => path.relative(ROOT, f);
+
+function loadProjects() {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(read('js/projects.js'), ctx, { filename: 'js/projects.js' });
+  return ctx.window.PROJECTS || [];
+}
+
+const checks = {
+  noBuchs() {
+    const fails = [];
+    const files = [];
+    for (const e of fs.readdirSync(ROOT)) {
+      if (/\.html$/.test(e) || e === 'llms.txt' || e === 'site.webmanifest') files.push(abs(e));
+    }
+    files.push(...walk(abs('demo'), (f) => f.endsWith('.html')));
+    files.push(...fs.readdirSync(abs('js')).filter((e) => e.endsWith('.js')).map((e) => abs('js/' + e)));
+    for (const f of files) {
+      const r = rel(f);
+      read(r).split('\n').forEach((line, i) => {
+        if (!/\bBuchs\b/.test(line)) return;
+        if (r === 'datenschutz.html' && line.includes('Trieschweg 39')) return;
+        if (r === 'index.html' && line.includes('"addressLocality": "Buchs"')) return;
+        if (r === 'llms.txt' && line.startsWith('- Adresse:')) return;
+        fails.push(`${r}:${i + 1}: ${line.trim().slice(0, 90)}`);
+      });
+    }
+    return fails;
+  },
+
+  projectsValid() {
+    const fails = [];
+    const seen = new Set();
+    for (const p of loadProjects()) {
+      const id = p.id || '(ohne id)';
+      if (seen.has(p.id)) fails.push(`doppelte id ${id}`);
+      seen.add(p.id);
+      for (const k of ['title', 'year', 'cover', 'summary', 'text']) if (!p[k]) fails.push(`${id}: ${k} fehlt`);
+      if (!['web', 'it', 'social'].includes(p.category)) fails.push(`${id}: category ungültig (${p.category})`);
+      if (!p.en || !p.en.summary) fails.push(`${id}: en.summary fehlt`);
+      if (!p.en || !p.en.text) fails.push(`${id}: en.text fehlt`);
+      if (p.example === true && !(typeof p.client === 'string' && p.client.includes('(fiktive Marke)')))
+        fails.push(`${id}: example ohne client mit "(fiktive Marke)"`);
+    }
+    return fails;
+  },
+
+  imagesExist() {
+    const fails = [];
+    for (const p of loadProjects()) {
+      for (const img of [p.cover, ...(p.images || [])].filter(Boolean))
+        if (!exists(img)) fails.push(`${p.id}: Datei fehlt ${img}`);
+    }
+    return fails;
+  },
+
+  removedProjects() {
+    const fails = [];
+    const gone = ['mirabelle', 'salon-kante', 'fasertal'];
+    for (const p of loadProjects()) if (gone.includes(p.id)) fails.push(`Projekt ${p.id} noch vorhanden`);
+    const dir = abs('assets/projekte');
+    if (fs.existsSync(dir))
+      for (const f of fs.readdirSync(dir))
+        if (/^(mirabelle|kante|fasertal)-/.test(f)) fails.push(`Datei assets/projekte/${f} noch vorhanden`);
+    return fails;
+  },
+
+  demos() {
+    const fails = [];
+    if (!fs.existsSync(abs('demo'))) return fails;
+    for (const p of loadProjects()) {
+      const m = typeof p.link === 'string' && p.link.match(/^https:\/\/endr-it\.ch\/demo\/([^/]+)/);
+      if (!m) continue;
+      const file = `demo/${m[1]}/index.html`;
+      if (!exists(file)) { fails.push(`${p.id}: ${file} fehlt`); continue; }
+      const h = read(file);
+      if (!h.includes('name="robots" content="noindex"')) fails.push(`${file}: noindex-Meta fehlt`);
+      if (!h.includes('class="demo-band"')) fails.push(`${file}: demo-band fehlt`);
+      if (!h.includes(BAND_TEXT)) fails.push(`${file}: Band-Text fehlt`);
+      if (!/Fotos?:/.test(h)) fails.push(`${file}: Bildnachweis "Fotos:" fehlt`);
+    }
+    return fails;
+  },
+
+  noExternal() {
+    const fails = [];
+    const files = walk(abs('demo'), (f) => /\.(html|css)$/.test(f));
+    const patterns = [
+      /\bsrc\s*=\s*["']?(https?:)?\/\/([^/"'\s>)]+)/gi,
+      /<link\b[^>]*\bhref\s*=\s*["']?(https?:)?\/\/([^/"'\s>)]+)/gi,
+      /url\(\s*["']?(https?:)?\/\/([^/"'\s>)]+)/gi,
+      /@import\s+(?:url\(\s*)?["']?(https?:)?\/\/([^/"'\s>)]+)/gi,
+    ];
+    for (const f of files) {
+      const txt = fs.readFileSync(f, 'utf8');
+      for (const re of patterns)
+        for (const m of txt.matchAll(re)) {
+          if (m[2].replace(/^www\./, '') === 'endr-it.ch') continue;
+          fails.push(`${rel(f)}: externer Host ${m[2]}`);
+        }
+    }
+    return fails;
+  },
+
+  noFormAction() {
+    const fails = [];
+    for (const f of walk(abs('demo'), (f) => f.endsWith('.html')))
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/<form\b[^>]*\baction\s*=\s*["']?https?:/gi))
+        fails.push(`${rel(f)}: ${m[0].slice(0, 60)}`);
+    return fails;
+  },
+
+  sitemap() {
+    const fails = [];
+    if (read('sitemap.xml').includes('/demo/')) fails.push('sitemap.xml enthält /demo/');
+    if (/Disallow:\s*\/demo/i.test(read('robots.txt'))) fails.push('robots.txt enthält Disallow: /demo');
+    return fails;
+  },
+
+  counts() {
+    const fails = [];
+    const P = loadProjects();
+    const web = P.filter((p) => p.category === 'web' && p.example === true && /^https:\/\/endr-it\.ch\/demo\//.test(p.link || '')).length;
+    const social = P.filter((p) => p.category === 'social' && p.example === true).length;
+    const it = P.filter((p) => p.category === 'it' && p.example === true).length;
+    if (web !== 6) fails.push(`web-Demos mit Demo-Link: ${web}, erwartet 6`);
+    if (social !== 3) fails.push(`social-Beispiele: ${social}, erwartet 3`);
+    if (it !== 2) fails.push(`it-Beispiele: ${it}, erwartet 2`);
+    return fails;
+  },
+};
+
+const args = process.argv.slice(2);
+const oi = args.indexOf('--only');
+const only = oi >= 0 ? args[oi + 1] : null;
+if (only && !checks[only]) {
+  console.error(`Unbekannter Check: ${only}. Verfügbar: ${Object.keys(checks).join(', ')}`);
+  process.exit(2);
+}
+let failed = false;
+for (const [name, fn] of Object.entries(checks)) {
+  if (only && only !== name) continue;
+  let fails;
+  try { fails = fn(); } catch (e) { fails = [`Fehler: ${e.message}`]; }
+  if (fails.length) { failed = true; for (const d of fails) console.log(`FAIL ${name}: ${d}`); }
+  else console.log(`PASS ${name}`);
+}
+process.exit(failed ? 1 : 0);

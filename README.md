@@ -14,6 +14,8 @@ Kein Build-Schritt, alles liegt lokal: Schriften, GSAP, Lenis. Es wird nichts an
 | `css/style.css` | Design, Farben ganz oben unter „Tokens“ |
 | `assets/logo.svg` | Dein Logo als Vektor (für Briefpapier, Social Media usw.) |
 | `assets/logo-hell.svg` | Logo für dunkle Hintergründe |
+| `demo/` | Klickbare Konzept-Demos (fiktive Marken) |
+| `tests/check-site.mjs` | Prüfskript: `node tests/check-site.mjs` |
 
 ## Formular
 
@@ -23,9 +25,12 @@ Captcha von FormSubmit; danach erhält der Kunde automatisch eine Eingangsbestä
 
 ## Konzeptprojekte
 
-Fünf Projekte sind Konzepte mit fiktiven Marken (Mirabelle, Salon Kante, Fasertal, Linea, Nordlicht).
-Sie tragen das Etikett „Konzept“ (`example: true` in `js/projects.js`). Echte Kundenprojekte ohne dieses Feld eintragen.
-Die Vorlagen der Konzepte liegen nicht auf der Website, nur die fertigen Bilder in `assets/projekte/`.
+Bis auf endr-it.ch sind alle Projekte Konzepte mit fiktiven Marken: Quetsch, Salon Scheitel, Lotrecht Bau,
+Kernhalt, Achsmass und Nordlicht. Sie tragen das Etikett „Konzept“ (`example: true` in `js/projects.js`).
+Echte Kundenprojekte ohne dieses Feld eintragen.
+
+Die sechs Website-Konzepte liegen als klickbare Demos in `demo/<name>/` (mit Hinweisband, `noindex`, nicht in der Sitemap).
+`demo/_instagram/` enthält die Vorlagen der Social-Media-Bilder. Die fertigen Bilder liegen in `assets/projekte/`.
 
 ## Neues Projekt eintragen
 

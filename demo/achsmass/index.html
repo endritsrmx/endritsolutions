@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Achsmass Architekten, Architekturbüro in Basel</title>
+<meta name="description" content="Achsmass ist ein fiktives Architekturbüro in Basel: Wohnbau, Umbau und kleine öffentliche Bauten, Projektliste und Kontakt. Eine Konzept-Demo von endrIT Solutions.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="#main" aria-label="Achsmass, zum Anfang">Achsmass</a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="#projekte">Projekte</a></li>
+        <li><a href="#buero">Büro</a></li>
+        <li><a href="#arbeitsweise">Arbeitsweise</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--secondary btn--small" href="#kontakt">Kontakt</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-head">
+    <div class="container hero__in">
+      <figure class="hero__photo photo" data-slot="hero" data-alt="Eigenes Projekt aussen, ein ganzes Haus oder ein ruhiger Ausschnitt der Fassade">
+        <img src="img/wohnhaus.webp" width="2000" height="990" alt="Neues Wohnhaus mit hellem Putz, gestapelten Balkonen aus dunklem Metall und hohen Fenstern, rechts ein Ahorn" fetchpriority="high" style="object-position: 50% 22%">
+      </figure>
+      <div class="dim" aria-hidden="true">
+        <span><b>6.40</b></span><span><b>6.40</b></span><span><b>6.40</b></span><span><b>6.40</b></span>
+      </div>
+      <div class="hero__base">
+        <h1 id="hero-head">Ruhige Häuser, genau gebaut.</h1>
+        <div class="hero__side">
+          <p class="lead">Architekturbüro in Basel für Wohnbau, Umbau und kleine öffentliche Bauten.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#kontakt">Projekt besprechen</a>
+            <a class="btn btn--secondary" href="#projekte">Projekte ansehen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="office" id="buero" aria-labelledby="buero-head">
+    <div class="container office__in">
+      <h2 id="buero-head" class="statement">Wir planen von der Achse aus: zuerst das Raster, dann der Raum, zuletzt das Detail.</h2>
+      <dl class="facts">
+        <div><dt>Büro</dt><dd>Basel</dd></div>
+        <div><dt>Team</dt><dd>Vier Architektinnen und Architekten</dd></div>
+        <div><dt>Region</dt><dd>Basel-Stadt, Baselland und Fricktal</dd></div>
+        <div><dt>Leistung</dt><dd>Vom Vorprojekt bis zur Bauleitung</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="work" id="projekte" aria-labelledby="projekte-head">
+    <div class="container">
+      <h2 id="projekte-head">Projekte</h2>
+      <div class="index" data-index>
+        <div class="index__list" role="tablist" aria-label="Projekte" aria-orientation="vertical">
+          <button class="index__row" role="tab" id="t1" aria-controls="p1" aria-selected="true">
+            <span class="index__name">Holzhaus am Waldrand</span>
+            <span class="index__meta"><span>Allschwil</span><span>Neubau, 8 Wohnungen</span><span>2025</span></span>
+          </button>
+          <button class="index__row" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">
+            <span class="index__name">Dachwohnung im Gundeli</span>
+            <span class="index__meta"><span>Basel</span><span>Umbau Dachgeschoss</span><span>2024</span></span>
+          </button>
+          <button class="index__row" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
+            <span class="index__name">Kindergarten Pavillon</span>
+            <span class="index__meta"><span>Muttenz</span><span>Neubau in Holz</span><span>2023</span></span>
+          </button>
+          <button class="index__row" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">
+            <span class="index__name">Treppenhaus Stadthaus</span>
+            <span class="index__meta"><span>Basel</span><span>Umbau und Sanierung</span><span>2022</span></span>
+          </button>
+        </div>
+        <div class="index__panels">
+          <figure class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+            <div class="photo" data-slot="projekt-1" data-alt="Eigenes Projekt: Mehrfamilienhaus mit Holzfassade">
+              <img src="img/holzfassade.webp" width="1600" height="720" alt="Dreigeschossiges Wohnhaus mit senkrechter Holzschalung, grauen Geschossbändern und einer gerundeten Ecke" loading="lazy" style="object-position: 40% 50%">
+            </div>
+            <figcaption>Drei Geschosse in Holzbauweise auf einem Sockel aus Beton. Die Lärchenschalung bleibt unbehandelt und wird mit den Jahren grau.</figcaption>
+          </figure>
+          <figure class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+            <div class="photo" data-slot="projekt-2" data-alt="Eigenes Projekt: ausgebauter Dachraum">
+              <img src="img/dachraum.webp" width="1600" height="1201" alt="Heller Dachraum mit Parkett, freigelegtem Backsteinkamin, Holzbalken und einem Rundbogenfenster" loading="lazy" style="object-position: 50% 45%">
+            </div>
+            <figcaption>Der alte Kamin bleibt stehen und gliedert den Raum. Neu sind Dämmung, Parkett und das Rundbogenfenster.</figcaption>
+          </figure>
+          <figure class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+            <div class="photo" data-slot="projekt-3" data-alt="Eigenes Projekt: Innenraum in Holz">
+              <img src="img/pavillon.webp" width="1600" height="1200" alt="Innenraum aus sichtbarem Brettsperrholz mit hoch liegenden Fenstern und einer tiefen Fensterlaibung im Sonnenlicht" loading="lazy">
+            </div>
+            <figcaption>Wände und Decken aus Brettsperrholz, sichtbar belassen. Hoch liegende Fenster bringen Licht ohne Blendung.</figcaption>
+          </figure>
+          <figure class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+            <div class="photo" data-slot="projekt-4" data-alt="Eigenes Projekt: Treppenhaus oder Innenraum">
+              <img src="img/treppenhaus.webp" width="1600" height="1200" alt="Helle Treppenhalle im Altbau mit geschwungener Galerie, schlankem Metallgeländer, Terrazzoboden, hohen Sprossenfenstern und einer Hängeleuchte aus Glaszylindern" loading="lazy">
+            </div>
+            <figcaption>Die Treppenhalle von 1930 bleibt: Terrazzo aufgefrischt, Geländer ergänzt, neues Licht über alle Geschosse.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method band" id="arbeitsweise" aria-labelledby="arbeitsweise-head">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="arbeitsweise-head">Wie ein Projekt entsteht</h2>
+        <p class="lead">Wir begleiten alle Phasen nach SIA, oder nur die, die Sie brauchen.</p>
+      </div>
+      <ol class="phases">
+        <li><h3>Vorprojekt</h3><span class="phases__sia">SIA 31</span><p>Raumprogramm, Kosten und Volumen, geprüft am Modell.</p></li>
+        <li><h3>Bauprojekt und Bewilligung</h3><span class="phases__sia">SIA 32 und 33</span><p>Pläne im Massstab 1:100, Kostenvoranschlag, Baugesuch.</p></li>
+        <li><h3>Ausschreibung</h3><span class="phases__sia">SIA 41</span><p>Offerten einholen und Position für Position vergleichen.</p></li>
+        <li><h3>Ausführung</h3><span class="phases__sia">SIA 51 bis 53</span><p>Bauleitung vor Ort, bis zur Abnahme und zur letzten Mängelliste.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="model" aria-label="Arbeitsmodell">
+    <div class="container">
+      <figure>
+        <div class="photo" data-slot="modell" data-alt="Eigenes Arbeitsmodell aus Karton oder Holz">
+          <img src="img/modell.webp" width="1400" height="1417" alt="Weisses Arbeitsmodell aus Karton: ein langer Baukörper über Terrassen und Treppen, Bäume aus Schaumstoff und kleine rote Massstabsfiguren" loading="lazy">
+        </div>
+        <figcaption>Jedes Projekt beginnt als Arbeitsmodell aus Karton. Erst wenn die Volumen stimmen, zeichnen wir Grundrisse.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="contact band--cream" id="kontakt" aria-labelledby="kontakt-head">
+    <div class="container contact__in">
+      <div class="contact__text">
+        <h2 id="kontakt-head">Projekt besprechen</h2>
+        <p class="lead">Erzählen Sie uns vom Grundstück oder vom Haus. Das erste Gespräch ist kostenlos.</p>
+        <dl class="contact__facts">
+          <div><dt>Telefon</dt><dd><a href="tel:+41610000000">061 000 00 00</a></dd></div>
+          <div><dt>Büro</dt><dd>Basel</dd></div>
+          <div><dt>Erreichbar</dt><dd>Montag bis Freitag, 8.30 bis 17.30</dd></div>
+        </dl>
+      </div>
+      <form class="form" data-demo="die Projektanfrage" novalidate>
+        <div class="form__row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="mail">E-Mail</label>
+            <input id="mail" name="mail" type="email" autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="art">Vorhaben</label>
+          <select id="art" name="art">
+            <option>Neubau</option>
+            <option>Umbau oder Sanierung</option>
+            <option>Noch offen</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="text">Worum geht es?</label>
+          <textarea id="text" name="text" rows="4"></textarea>
+        </div>
+        <div class="form__end">
+          <button class="btn btn--primary" type="submit">Anfrage senden</button>
+          <p class="form__help" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <p class="foot__mark">Achsmass</p>
+        <p>Architekturbüro in Basel</p>
+      </div>
+      <div>
+        <p class="foot__head">Projekte</p>
+        <ul>
+          <li><a href="#projekte">Holzhaus am Waldrand</a></li>
+          <li><a href="#projekte">Dachwohnung im Gundeli</a></li>
+          <li><a href="#projekte">Kindergarten Pavillon</a></li>
+          <li><a href="#projekte">Treppenhaus Stadthaus</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot__head">Büro</p>
+        <ul>
+          <li><a href="#buero">Über uns</a></li>
+          <li><a href="#arbeitsweise">Arbeitsweise</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="foot__head">Kontakt</p>
+        <ul>
+          <li><a class="nowrap" href="tel:+41610000000">061 000 00 00</a></li>
+          <li>Basel</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__small">
+      <p>Achsmass ist eine fiktive Marke. Projekte, Team und Telefonnummer sind Beispielinhalte.</p>
+      <p data-credits>Fotos: <a href="https://commons.wikimedia.org/wiki/File:K%C3%BCsnacht_ZH_Gustav-Siber-Weg_5.jpg">Saxifraga mutata</a> / Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Mainz-Heiligkreuzviertel_-_Wohnung_mit_h%C3%B6lzernen_Fassade.jpg">ManuelB701</a> / Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Alte_Brennerei_L%C3%B6hning_--_2015_--_8602-6.jpg">Dietmar Rabich</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Brettsperrholzkonstruktion.jpg">RoterRolf</a> / Wikimedia Commons, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Bonifatiushaus_Fulda_innen_Altbau_Treppenhaus_11.jpg">Alraunenstern</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Model_Architecture_Athens.jpg">AlbusTheWhite</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Zugeschnitten und verkleinert.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-band" role="note">Konzept-Demo von endrIT Solutions · fiktive Marke <a href="https://endr-it.ch/projekte.html">Zu endr-it.ch</a></div>
+
+<script src="main.js"></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

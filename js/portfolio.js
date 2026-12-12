@@ -106,7 +106,13 @@
       (p.tags && p.tags.length ? `<dt>${I.t('service')}</dt><dd>${p.tags.join(', ')}</dd>` : '');
     $('#sheetText').innerHTML = txt(p, 'text').split(/\n\n+/).map(t => `<p>${t}</p>`).join('');
     const link = $('#sheetLink');
-    link.hidden = !p.link; if (p.link) link.href = p.link;
+    link.hidden = !p.link;
+    if (p.link) {
+      const isDemo = p.link.startsWith('https://endr-it.ch/demo/');
+      link.href = p.link;
+      link.dataset.i18n = isDemo ? 'visitDemo' : 'visit';
+      link.textContent = I.t(link.dataset.i18n);
+    }
     sheet.classList.remove('is-closing');
     sheet.showModal();
     sheet.scrollTop = 0;

@@ -1,0 +1,4 @@
+Schriften in diesem Ordner: SIL Open Font License 1.1 (https://openfontlicense.org).
+Bezogen als latin-Subset über Fontsource (https://fontsource.org).
+- Prata: Copyright Cyreal (www.cyreal.org)
+- Manrope: Copyright The Manrope Project Authors (Mikhail Sharanda)

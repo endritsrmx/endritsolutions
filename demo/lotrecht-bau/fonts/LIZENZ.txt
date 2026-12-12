@@ -1,0 +1,4 @@
+Schriften in diesem Ordner: SIL Open Font License 1.1 (https://openfontlicense.org).
+Bezogen als latin-Subset über Fontsource (https://fontsource.org).
+- Hedvig Letters Serif: Copyright The Hedvig Project Authors
+- Geist: Copyright Vercel, in collaboration with basement.studio

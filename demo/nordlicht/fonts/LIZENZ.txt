@@ -1,0 +1,5 @@
+Schriften in diesem Ordner: SIL Open Font License 1.1 (https://openfontlicense.org).
+Bezogen als latin-Subset über Fontsource (https://fontsource.org).
+- Libre Caslon Display: Copyright The Libre Caslon Project Authors (Impallari Type)
+- Hanken Grotesk: Copyright The Hanken Grotesk Project Authors
+- DM Mono: Copyright The DM Mono Project Authors (Colophon Foundry)

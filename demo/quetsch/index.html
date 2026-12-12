@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quetsch Smashburger Zürich: Karte, Bestellen, Lieferung</title>
+<meta name="description" content="Quetsch ist eine fiktive Smashburger-Bude in Zürich: Speisekarte mit Preisen, Abholen oder Lieferung. Eine Konzept-Demo von endrIT Solutions.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<div class="banner">
+  <div class="container banner__in">
+    <p><span data-today-line>Heute offen bis 22 Uhr.</span> Lieferung in die Kreise 3, 4 und 5.</p>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="container bar__in">
+    <a class="wordmark" href="#main" aria-label="Quetsch, zum Anfang">Quetsch</a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="bar__links">
+        <li><a href="#karte">Karte</a></li>
+        <li><a href="#liefern">Lieferung</a></li>
+        <li><a href="#zeiten">Zeiten</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--quiet bar__cta" href="#bestellen">Bestellen</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-head">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-head" class="hero__head"><span class="line">Platt gedrückt.</span> <span class="line"><span class="hot">Knusprig</span> am Rand.</span></h1>
+        <p class="lead">Smashburger aus Zürich, zum Abholen oder bis an deine Tür geliefert.</p>
+      </div>
+
+      <form class="counter" id="bestellen" data-demo="die Bestellung" novalidate>
+          <fieldset class="seg">
+            <legend>Dein Burger</legend>
+            <input type="radio" name="burger" id="b1" value="14.50" checked><label for="b1">Classic <span class="num">14.50</span></label>
+            <input type="radio" name="burger" id="b2" value="18.50"><label for="b2">Doppelt <span class="num">18.50</span></label>
+            <input type="radio" name="burger" id="b3" value="16.00"><label for="b3">Veggie <span class="num">16.00</span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Abholen oder liefern</legend>
+            <input type="radio" name="weg" id="w1" value="0" checked><label for="w1">Abholen</label>
+            <input type="radio" name="weg" id="w2" value="4.90"><label for="w2">Liefern <span class="num">+4.90</span></label>
+          </fieldset>
+          <div class="counter__foot">
+            <p class="counter__total">CHF <output class="num" name="total" data-total>14.50</output></p>
+            <button class="btn btn--primary" type="submit">Bestellen</button>
+          </div>
+          <p class="counter__help" aria-live="polite" data-help></p>
+        </form>
+
+      <figure class="hero__photo" data-slot="hero" data-alt="Ein Smashburger von Quetsch, nah und hart ausgeleuchtet">
+        <img src="img/burger-nah.webp" width="922" height="1152" alt="Smashburger ganz nah: knuspriges Patty, geschmolzener Cheddar, Tomate und Rucola" fetchpriority="high" style="object-position: 40% 55%">
+      </figure>
+    </div>
+  </section>
+
+  <section class="menu" id="karte" aria-labelledby="karte-head">
+    <div class="container">
+      <div class="menu__top">
+        <h2 id="karte-head">Die Karte</h2>
+        <div class="tabs" role="tablist" aria-label="Kategorie">
+          <button type="button" role="tab" id="t-burger" aria-controls="p-burger" aria-selected="true">Burger</button>
+          <button type="button" role="tab" id="t-beilagen" aria-controls="p-beilagen" aria-selected="false" tabindex="-1">Beilagen</button>
+          <button type="button" role="tab" id="t-trinken" aria-controls="p-trinken" aria-selected="false" tabindex="-1">Trinken</button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-burger" aria-labelledby="t-burger">
+        <ul class="record">
+          <li><h3>Classic</h3><p>Ein Patty, Cheddar, rohe Zwiebeln, Gurke, Quetsch-Sauce.</p><b class="num">14.50</b></li>
+          <li><h3>Doppelt</h3><p>Zwei Patties, doppelt Cheddar, sonst wie der Classic.</p><b class="num">18.50</b></li>
+          <li><h3>Dreifach</h3><p>Drei Patties. Für den grossen Hunger nach dem Ausgang.</p><b class="num">22.50</b></li>
+          <li><h3>Scharf</h3><p>Zwei Patties, Jalapeños, Pfeffer-Mayo, Pepper-Jack.</p><b class="num">19.50</b></li>
+          <li><h3>Veggie</h3><p>Gepresstes Bohnen-Patty, Cheddar, Röstzwiebeln.</p><b class="num">16.00</b></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-beilagen" aria-labelledby="t-beilagen">
+        <ul class="record">
+          <li><h3>Pommes</h3><p>Dünn geschnitten, zweimal frittiert, Meersalz.</p><b class="num">6.50</b></li>
+          <li><h3>Dreckige Pommes</h3><p>Mit Käsesauce, Zwiebeln und Quetsch-Sauce.</p><b class="num">8.50</b></li>
+          <li><h3>Zwiebelringe</h3><p>Im Bierteig, mit Rauchpaprika-Dip.</p><b class="num">7.00</b></li>
+          <li><h3>Krautsalat</h3><p>Weisskohl, Rüebli, Essig statt Mayo.</p><b class="num">5.00</b></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-trinken" aria-labelledby="t-trinken">
+        <ul class="record">
+          <li><h3>Hauslimonade</h3><p>Zitrone und Ingwer, jeden Morgen frisch angesetzt.</p><b class="num">5.50</b></li>
+          <li><h3>Lager vom Fass</h3><p>Aus einer kleinen Brauerei im Kanton, 0,3 Liter.</p><b class="num">6.00</b></li>
+          <li><h3>Milkshake</h3><p>Vanille oder Schokolade, dick genug für den Löffel.</p><b class="num">8.50</b></li>
+          <li><h3>Mineral</h3><p>Mit oder ohne, 0,5 Liter.</p><b class="num">4.00</b></li>
+        </ul>
+      </div>
+      <p class="menu__note">Preise in CHF. Alle Burger im Kartoffelbrötchen, auf Wunsch glutenfrei.</p>
+    </div>
+  </section>
+
+  <section class="press" aria-labelledby="press-head">
+    <div class="container press__grid">
+      <div class="press__visual" data-slot="press" data-alt="Die Presse auf der heissen Platte">
+        <img src="img/platte-pressen.webp" width="1600" height="900" alt="Eine Hand im Handschuh drückt das Fleisch mit der Presse flach auf die heisse Platte" loading="lazy" data-step="1" style="object-position: 55% 60%">
+        <img src="img/platte-wenden.webp" width="1600" height="686" alt="Gewendete Smashburger-Patties mit krosser Kruste auf der Platte" loading="lazy" data-step="3" class="is-off" style="object-position: 45% 60%">
+      </div>
+      <div class="press__steps">
+        <h2 id="press-head">Zehn Sekunden unter der Presse</h2>
+        <ol class="steps">
+          <li data-step-panel="1"><h3>Kugel</h3><p>Rindfleisch aus dem Zürcher Oberland, jeden Morgen zu Kugeln von 80 Gramm gerollt.</p></li>
+          <li data-step-panel="2"><h3>Pressen</h3><p>Auf die 230 Grad heisse Platte, flach drücken, bis der Rand braun und kross wird.</p></li>
+          <li data-step-panel="3"><h3>Wenden</h3><p>Einmal wenden, Cheddar drauf, ins Brötchen. Vom Grill bis zur Tüte keine vier Minuten.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="deliver" id="liefern" aria-labelledby="liefern-head">
+    <div class="container deliver__grid">
+      <h2 id="liefern-head" class="deliver__head">Wir liefern in die Kreise 3, 4 und 5</h2>
+      <dl class="facts">
+        <div><dt>Mindestbestellung</dt><dd class="num">CHF 25</dd></div>
+        <div><dt>Liefergebühr</dt><dd class="num">CHF 4.90</dd></div>
+        <div><dt>Unterwegs</dt><dd class="num">ca. 30 Min.</dd></div>
+      </dl>
+      <div class="deliver__act">
+        <button class="btn btn--ground" type="button" data-demo="die Lieferbestellung">Lieferung bestellen</button>
+        <p>Velokurier mit Thermobox. Bezahlen mit Twint oder Karte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" aria-labelledby="tisch-head">
+    <div class="container">
+      <h2 id="tisch-head">Oder gleich hier essen</h2>
+      <figure class="showcase__photo" data-slot="tisch" data-alt="Burger und Pommes auf dem Teller, im Lokal serviert">
+        <img src="img/burger-pommes.webp" width="1600" height="900" alt="Smashburger mit doppeltem Patty und Pommes auf dem Teller" loading="lazy" style="object-position: 50% 80%">
+      </figure>
+      <p class="caption">Vierzig Plätze an der Theke und am langen Tisch. Keine Reservation, einfach vorbeikommen.</p>
+    </div>
+  </section>
+
+  <section class="hours" id="zeiten" aria-labelledby="zeiten-head">
+    <div class="container">
+      <h2 id="zeiten-head">Wann der Grill heiss ist</h2>
+      <table class="week">
+        <caption class="visually-hidden">Öffnungszeiten</caption>
+        <thead><tr><th scope="col">Tag</th><th scope="col">Offen</th></tr></thead>
+        <tbody>
+          <tr data-day="1"><th scope="row">Montag</th><td class="num">Ruhetag</td></tr>
+          <tr data-day="2"><th scope="row">Dienstag</th><td class="num">11.30 bis 14 und 17 bis 22 Uhr</td></tr>
+          <tr data-day="3"><th scope="row">Mittwoch</th><td class="num">11.30 bis 14 und 17 bis 22 Uhr</td></tr>
+          <tr data-day="4"><th scope="row">Donnerstag</th><td class="num">11.30 bis 14 und 17 bis 22 Uhr</td></tr>
+          <tr data-day="5"><th scope="row">Freitag</th><td class="num">11.30 bis 24 Uhr</td></tr>
+          <tr data-day="6"><th scope="row">Samstag</th><td class="num">12 bis 24 Uhr</td></tr>
+          <tr data-day="0"><th scope="row">Sonntag</th><td class="num">12 bis 21 Uhr</td></tr>
+        </tbody>
+      </table>
+      <div class="hours__foot">
+        <p>Quetsch, Zürich. Telefon <a href="tel:+41440000000">044 000 00 00</a></p>
+        <a class="btn btn--quiet" href="#bestellen">Jetzt bestellen</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__mark" aria-hidden="true">Quetsch</p>
+    <div class="foot__cols">
+      <div>
+        <h2 class="foot__h">Essen</h2>
+        <ul><li><a href="#karte">Karte</a></li><li><a href="#bestellen">Bestellen</a></li><li><a href="#liefern">Lieferung</a></li></ul>
+      </div>
+      <div>
+        <h2 class="foot__h">Besuchen</h2>
+        <ul><li><a href="#zeiten">Öffnungszeiten</a></li><li>Zürich</li><li><a href="tel:+41440000000">044 000 00 00</a></li></ul>
+      </div>
+      <div>
+        <h2 class="foot__h">Über diese Seite</h2>
+        <p>Quetsch ist eine fiktive Marke. Name, Karte und Preise sind Beispielinhalte.</p>
+      </div>
+    </div>
+    <p class="foot__credits" data-credits>Fotos: <a href="https://commons.wikimedia.org/wiki/File:Smashburger_close.jpg">Kamil</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Smashburger_with_fries.jpg">Kamil</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Smashburger_03.jpg">Kamil</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Turned_smashburgers_(colour_balance_and_level_adjusted).jpg">Kamil</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. Zugeschnitten und verkleinert.</p>
+  </div>
+</footer>
+
+<p class="toast" role="status" aria-live="polite" data-toast></p>
+
+<div class="demo-band" role="note">Konzept-Demo von endrIT Solutions · fiktive Marke <a href="https://endr-it.ch/projekte.html">Zu endr-it.ch</a></div>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="main.js"></script>
+</body>
+</html>
