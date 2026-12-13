@@ -109,7 +109,7 @@ window.SITE = (() => {
   const waLinks = $$('[data-wa]');
   const waFloat = $('.wa');
   I.onChange(() => waLinks.forEach(a => {
-    a.href = 'https://wa.me/41797885421?text=' + encodeURIComponent(I.t('waText'));
+    a.href = 'https://wa.me/41797993624?text=' + encodeURIComponent(I.t('waText'));
     if (a === waFloat) a.setAttribute('aria-label', I.t('waAria'));
   }));
   // Im Kontaktbereich steht WhatsApp schon in der Liste: schwebenden Button dort ausblenden
