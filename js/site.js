@@ -108,9 +108,26 @@ window.SITE = (() => {
   /* ---------- WhatsApp: Chat-Link mit Text in der aktiven Sprache ---------- */
   const waLinks = $$('[data-wa]');
   const waFloat = $('.wa');
+  const WA_NR = '41797993624';
+  const waMsg = () => encodeURIComponent(I.t('waText'));
   I.onChange(() => waLinks.forEach(a => {
-    a.href = 'https://wa.me/41797993624?text=' + encodeURIComponent(I.t('waText'));
+    a.href = 'https://wa.me/' + WA_NR + '?text=' + waMsg();   // Fallback ohne JS
     if (a === waFloat) a.setAttribute('aria-label', I.t('waAria'));
+  }));
+  // Klick öffnet direkt den Chat, ohne die Zwischenseite von wa.me:
+  // Handy → WhatsApp-App (Fallback wa.me, falls die App fehlt), Desktop → WhatsApp Web
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  waLinks.forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    if (isMobile) {
+      const fallback = setTimeout(() => { if (!document.hidden) location.href = a.href; }, 1600);
+      document.addEventListener('visibilitychange', () => clearTimeout(fallback), { once: true });
+      location.href = 'whatsapp://send?phone=' + WA_NR + '&text=' + waMsg();
+    } else {
+      window.open('https://web.whatsapp.com/send?phone=' + WA_NR + '&text=' + waMsg(), '_blank', 'noopener');
+    }
   }));
   // Im Kontaktbereich steht WhatsApp schon in der Liste: schwebenden Button dort ausblenden
   const contact = $('#kontakt');
