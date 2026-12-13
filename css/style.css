@@ -460,6 +460,32 @@ html:not(.js) .band__list { flex-wrap: wrap; row-gap: 1rem; padding-inline: var(
   .sheet__body { padding-top: 1.5rem; }
 }
 
+/* ---------- WhatsApp-Button ---------- */
+.wa {
+  position: fixed; z-index: 90;
+  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: .55rem;
+  min-height: 3.5rem; min-width: 3.5rem; padding: 0 1.25rem 0 1.05rem;
+  background: #25D366; color: var(--night);
+  font-size: 1rem; font-weight: 700; font-stretch: 108%; text-decoration: none;
+  clip-path: var(--notched);
+  transition: background-color .2s ease, transform .16s var(--ease-out), opacity .2s ease, visibility 0s;
+}
+.wa svg { flex: none; width: 1.5rem; height: 1.5rem; }
+.wa:active { transform: scale(.97); }
+.wa:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; clip-path: none; }
+.wa.is-hidden, html:has(.top.menu-open) .wa {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .2s ease, visibility 0s .2s;
+}
+html.intro-on .wa { display: none; }
+@media (hover: hover) and (pointer: fine) { .wa:hover { background: #3BE07A; } }
+@media (max-width: 719px) {
+  .wa { padding: 0; justify-content: center; }
+  .wa__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media print { .wa { display: none; } }
+
 /* ---------- Reduzierte Bewegung ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }

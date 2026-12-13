@@ -105,6 +105,19 @@ window.SITE = (() => {
     return el;
   }
 
+  /* ---------- WhatsApp: Chat-Link mit Text in der aktiven Sprache ---------- */
+  const waLinks = $$('[data-wa]');
+  const waFloat = $('.wa');
+  I.onChange(() => waLinks.forEach(a => {
+    a.href = 'https://wa.me/41797885421?text=' + encodeURIComponent(I.t('waText'));
+    if (a === waFloat) a.setAttribute('aria-label', I.t('waAria'));
+  }));
+  // Im Kontaktbereich steht WhatsApp schon in der Liste: schwebenden Button dort ausblenden
+  const contact = $('#kontakt');
+  if (waFloat && contact && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => waFloat.classList.toggle('is-hidden', e.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe(contact);
+  }
+
   I.apply(I.lang);
 
   return { $, $$, reduced, fine, lenis, card, txt };
