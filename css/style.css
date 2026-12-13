@@ -370,6 +370,11 @@ html:not(.js) .band__list { flex-wrap: wrap; row-gap: 1rem; padding-inline: var(
 .band__list li::after { content: ""; width: .32em; height: .32em; background: var(--cyan); flex: none; }
 .band__list li:nth-child(3n)::after { background: var(--violet); }
 .band__list img { height: 2.2rem; width: auto; filter: grayscale(1); opacity: .85; }
+.band__list .band__item { gap: .4em; }
+.band__list .band__item::after { margin-left: calc(clamp(2rem, 5vw, 4rem) - .4em); }
+.band__mark { flex: none; width: .95em; height: .95em; fill: currentColor; margin-right: .1em; }
+.band__word { flex: none; width: 2.8em; height: 2.8em; fill: currentColor; margin-block: -.9em; }
+.band__word[aria-label="Synology"] { width: 3.8em; height: 3.8em; margin-block: -1.4em; }
 @media (hover: hover) and (pointer: fine) { .band__track:hover .band__inner { animation-play-state: paused; } }
 @keyframes band { to { transform: translateX(-50%); } }
 
