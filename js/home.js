@@ -67,16 +67,16 @@
       const name = form.elements.name.value.trim();
       const email = form.elements.email.value.trim();
       const msg = form.elements.message.value.trim();
-      $$('.is-invalid', form).forEach(x => x.classList.remove('is-invalid'));
+      $$('.is-invalid', form).forEach(x => { x.classList.remove('is-invalid'); x.removeAttribute('aria-invalid'); });
       if (!name || !email || !msg) {
         e.preventDefault();
-        [['name', name], ['email', email], ['message', msg]].forEach(([n, v]) => { if (!v) form.elements[n].classList.add('is-invalid'); });
+        [['name', name], ['email', email], ['message', msg]].forEach(([n, v]) => { if (!v) { form.elements[n].classList.add('is-invalid'); form.elements[n].setAttribute('aria-invalid', 'true'); } });
         status.textContent = I.t('errEmpty');
         (form.querySelector('.is-invalid') || form.elements.name).focus();
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        e.preventDefault(); form.elements.email.classList.add('is-invalid'); form.elements.email.focus();
+        e.preventDefault(); form.elements.email.classList.add('is-invalid'); form.elements.email.setAttribute('aria-invalid', 'true'); form.elements.email.focus();
         status.textContent = I.t('errMail'); return;
       }
       const checked = form.querySelector('input[name="topic"]:checked');
@@ -117,6 +117,8 @@
   $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
     const r = form && form.querySelector(`input[value="${a.dataset.pick}"]`);
     if (r) r.checked = true;
+    // Tastatur: weiter im Formular statt in den Leistungen
+    if (form) setTimeout(() => form.elements.name.focus({ preventScroll: true }), 50);
   }));
 
 
@@ -125,28 +127,28 @@
   if (!hasGsap || reduced) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  /* Überschriften wortweise: Wörter sind aria-hidden, die Überschrift behält ihren Namen */
+  /* Überschriften wortweise: Screenreader lesen den ganzen Text (sr-only),
+     die animierten Wörter sind aria-hidden. Ein Sprachwechsel ersetzt beides durch Klartext. */
   function splitWords(el) {
     const text = el.textContent.replace(/\s+/g, ' ').trim();
     if (!text || el.children.length) return [];
-    el.setAttribute('aria-label', text);
     el.textContent = '';
-    const words = text.split(' ').map((w, i, a) => {
+    const sr = document.createElement('span');
+    sr.className = 'sr-only'; sr.textContent = text;
+    const vis = document.createElement('span');
+    vis.setAttribute('aria-hidden', 'true');
+    el.append(sr, vis);
+    return text.split(' ').map((w, i, a) => {
       const s = document.createElement('span');
-      s.className = 'split-word'; s.setAttribute('aria-hidden', 'true');
-      s.textContent = w;
-      el.appendChild(s);
-      if (i < a.length - 1) el.appendChild(document.createTextNode(' '));
+      s.className = 'split-word'; s.textContent = w;
+      vis.appendChild(s);
+      if (i < a.length - 1) vis.appendChild(document.createTextNode(' '));
       return s;
     });
-    return words;
   }
-  // Sprachwechsel ersetzt den Text: dann gilt wieder der echte Text als Name
-  I.onChange(() => $$('[data-split]').forEach(el => { el.removeAttribute('aria-label'); el.removeAttribute('data-split'); }));
-  const mark = el => { el.setAttribute('data-split', ''); return el; };
 
   /* ----- Hero-Auftritt: eine orchestrierte Sequenz ----- */
-  const heroWords = $$('.hero__line').flatMap(l => splitWords(mark(l)));
+  const heroWords = $$('.hero__line').flatMap(l => splitWords(l));
   gsap.timeline({ delay: .1 })
     .from(heroWords, { yPercent: 110, opacity: 0, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: .07 }, 0)
     .from('.hero__sub', { y: 16, opacity: 0, duration: .8, ease: 'power3.out' }, .35)
@@ -155,7 +157,7 @@
 
   /* ----- Abschnittsüberschriften ----- */
   $$('.h2, .contact__title').forEach(h => {
-    const words = splitWords(mark(h));
+    const words = splitWords(h);
     if (!words.length) return;
     gsap.from(words, {
       yPercent: 100, opacity: 0, duration: .9, ease: 'expo.out', stagger: .05,

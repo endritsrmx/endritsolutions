@@ -191,6 +191,7 @@ export function initHeroField(canvas, { reduced = false } = {}) {
   target.addEventListener('pointermove', onMove, { passive: true });
   target.addEventListener('pointerleave', onLeave);
   target.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') onLeave(); });
+  target.addEventListener('pointercancel', onLeave);
   document.addEventListener('visibilitychange', onVis);
   addEventListener('blur', onBlur);
   addEventListener('resize', onResize);
@@ -206,6 +207,7 @@ export function initHeroField(canvas, { reduced = false } = {}) {
       io.disconnect();
       target.removeEventListener('pointermove', onMove);
       target.removeEventListener('pointerleave', onLeave);
+      target.removeEventListener('pointercancel', onLeave);
       document.removeEventListener('visibilitychange', onVis);
       removeEventListener('blur', onBlur);
       removeEventListener('resize', onResize);
