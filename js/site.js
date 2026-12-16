@@ -132,7 +132,15 @@ window.SITE = (() => {
   // Im Kontaktbereich steht WhatsApp schon in der Liste: schwebenden Button dort ausblenden
   const contact = $('#kontakt');
   if (waFloat && contact && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => waFloat.classList.toggle('is-hidden', e.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe(contact);
+    // Ausblenden, solange Hero oder Kontakt mit eigenem WhatsApp-Knopf sichtbar sind
+    const seen = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+      waFloat.classList.toggle('is-hidden', seen.size > 0);
+    }, { rootMargin: '0px 0px -30% 0px' });
+    io.observe(contact);
+    const heroEl = $('.hero');
+    if (heroEl) io.observe(heroEl);
   }
 
   I.apply(I.lang);

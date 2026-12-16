@@ -25,7 +25,7 @@ window.I18N = (() => {
       role: 'Informatiker aus der Schweiz',
       about1: 'Am liebsten arbeite ich dort, wo Technik und Gestaltung sich treffen. Du hast bei mir eine feste Ansprechperson, vom ersten Anruf bis zum letzten Update.',
       about2: 'Beratung auf Deutsch oder Englisch, per Fernwartung, vor Ort nach Absprache.',
-      cTitle: 'Was kann ich für dich tun?', mail: 'E-Mail', phone: 'Telefon', waV: 'Direkt im Chat schreiben', waAria: 'Auf WhatsApp schreiben', waText: 'Hallo EndrIT Solutions, ich würde gerne eine Anfrage stellen.', where: 'Einsatzgebiet', whereV: 'Ganze Schweiz', reply: 'Antwort',
+      cTitle: 'Was kann ich für dich tun?', mail: 'E-Mail', ctaWa: 'Per WhatsApp schreiben', replyD: 'Meist innert 24 Stunden', cDirect: 'Lieber direkt?', mediaNote: 'Konzept aus dem Portfolio', altIt: 'IT-Übersicht mit Geräten, Backup und Netzwerk eines Treuhandbüros', altWeb: 'Startseite der Website-Demo Quetsch, ein Smashburger-Restaurant', altSocial: 'Instagram-Profil der Demo Salon Scheitel mit Highlights und Beiträgen', phone: 'Telefon', waV: 'Direkt im Chat schreiben', waAria: 'Auf WhatsApp schreiben', waText: 'Hallo EndrIT Solutions, ich würde gerne eine Anfrage stellen.', where: 'Einsatzgebiet', whereV: 'Ganze Schweiz', reply: 'Antwort',
       fTopic: 'Worum geht’s?', tIt: 'IT-Support', tWeb: 'Website', tSocial: 'Social Media', tOther: 'Etwas anderes',
       fName: 'Name', fMail: 'E-Mail', fMsg: 'Nachricht', subject: 'Anfrage',
       errEmpty: 'Bitte Name, E-Mail und Nachricht ausfüllen.', errMail: 'Diese E-Mail-Adresse sieht unvollständig aus.',
@@ -77,7 +77,7 @@ window.I18N = (() => {
       role: 'IT specialist from Switzerland',
       about1: 'I work best where technology and design meet. You get one fixed contact, from the first call to the last update.',
       about2: 'Advice in German or English, remotely, on site by arrangement.',
-      cTitle: 'What can I do for you?', mail: 'Email', phone: 'Phone', waV: 'Message me directly', waAria: 'Message on WhatsApp', waText: 'Hello EndrIT Solutions, I would like to make an inquiry.', where: 'Service area', whereV: 'All of Switzerland', reply: 'Reply',
+      cTitle: 'What can I do for you?', mail: 'Email', ctaWa: 'Message on WhatsApp', replyD: 'Usually within 24 hours', cDirect: 'Prefer to talk directly?', mediaNote: 'Concept from the portfolio', altIt: 'IT overview with devices, backup and network of an accounting office', altWeb: 'Home page of the website demo Quetsch, a smash burger restaurant', altSocial: 'Instagram profile of the demo Salon Scheitel with highlights and posts', phone: 'Phone', waV: 'Message me directly', waAria: 'Message on WhatsApp', waText: 'Hello EndrIT Solutions, I would like to make an inquiry.', where: 'Service area', whereV: 'All of Switzerland', reply: 'Reply',
       fTopic: 'What’s it about?', tIt: 'IT support', tWeb: 'Website', tSocial: 'Social media', tOther: 'Something else',
       fName: 'Name', fMail: 'Email', fMsg: 'Message', subject: 'Request',
       errEmpty: 'Please fill in name, email and message.', errMail: 'That email address looks incomplete.',
@@ -118,6 +118,10 @@ window.I18N = (() => {
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const v = T[l][el.dataset.i18n];
       if (typeof v === 'string') el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      const v = T[l][el.dataset.i18nAlt];
+      if (typeof v === 'string') el.alt = v;
     });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     subs.forEach(fn => fn(l));

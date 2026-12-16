@@ -152,6 +152,41 @@ const checks = {
     if (it !== 2) fails.push(`it-Beispiele: ${it}, erwartet 2`);
     return fails;
   },
+  // Redesign 2026-12-16
+  fontsLocal() {
+    const css = read('css/style.css');
+    const fails = [];
+    for (const m of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+      const u = m[1];
+      if (/^(data:|https?:)/.test(u)) { if (/^https?:/.test(u)) fails.push(`externe URL in style.css: ${u}`); continue; }
+      if (!exists(path.join('css', u))) fails.push(`fehlt: ${u}`);
+    }
+    return fails;
+  },
+  noIntro() {
+    return /id="intro"/.test(read('index.html')) ? ['index.html enthält noch das Vollbild-Intro'] : [];
+  },
+  faqSync() {
+    const html = read('index.html');
+    const items = (html.match(/<details class="faq__item"/g) || []).length;
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const faq = ld.flatMap((d) => d['@graph'] || [d]).find((d) => d['@type'] === 'FAQPage');
+    const q = faq ? faq.mainEntity.length : 0;
+    if (!items) return ['keine <details class="faq__item"> gefunden'];
+    return items === q ? [] : [`FAQ: ${items} Einträge, JSON-LD: ${q}`];
+  },
+  waLinks() {
+    const n = (read('index.html').match(/\sdata-wa[\s>]/g) || []).length;
+    return n >= 2 ? [] : [`nur ${n} WhatsApp-Links (data-wa) auf der Startseite`];
+  },
+  heroFallback() {
+    const html = read('index.html');
+    const fails = [];
+    if (!/class="hero__canvas"/.test(html)) fails.push('kein hero__canvas');
+    if (!/class="hero__poster"/.test(html)) fails.push('kein hero__poster (Fallback ohne WebGL/JS)');
+    if (!exists('js/hero-field.js')) fails.push('js/hero-field.js fehlt');
+    return fails;
+  },
 };
 
 const args = process.argv.slice(2);
