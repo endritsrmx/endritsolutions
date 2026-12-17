@@ -45,6 +45,8 @@ const checks = {
         if (!/\bBuchs\b/.test(line)) return;
         if (r === 'datenschutz.html' && line.includes('Trieschweg 39')) return;
         if (r === 'index.html' && line.includes('"addressLocality": "Buchs"')) return;
+        // Seit 2026-12: Standort «Buchs AG» bewusst im sichtbaren Text der Startseite (lokale Sichtbarkeit)
+        if ((r === 'index.html' || r === 'js/i18n.js') && /\bBuchs AG\b/.test(line)) return;
         if (r === 'llms.txt' && line.startsWith('- Adresse:')) return;
         fails.push(`${r}:${i + 1}: ${line.trim().slice(0, 90)}`);
       });

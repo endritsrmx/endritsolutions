@@ -84,6 +84,11 @@ window.SITE = (() => {
   function txt(p, key) {
     return (I.lang === 'en' && p.en && p.en[key]) || p[key] || '';
   }
+  /* Alt-Text des i-ten Projektbilds in der aktuellen Sprache */
+  function alt(p, i = 0) {
+    const v = (I.lang === 'en' && p.en && p.en.alt && p.en.alt[i]) || (p.alt && p.alt[i]) || txt(p, 'title');
+    return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
   function card(p, { asButton = false, eager = false } = {}) {
     const el = document.createElement(asButton ? 'div' : 'a');
     el.className = 'card';
@@ -91,7 +96,7 @@ window.SITE = (() => {
     const cat = I.t('cat')[p.category] || '';
     const inner = `
       <figure class="card__media">
-        <img src="${p.cover}" alt="" width="1600" height="1200" ${eager ? '' : 'loading="lazy"'} decoding="async">
+        <img src="${p.cover}" alt="${alt(p, 0)}" width="1600" height="1200" ${eager ? '' : 'loading="lazy"'} decoding="async">
         ${p.example ? `<span class="card__tag">${I.t('example')}</span>` : ''}
       </figure>
       <div class="card__cap">
@@ -145,5 +150,5 @@ window.SITE = (() => {
 
   I.apply(I.lang);
 
-  return { $, $$, reduced, fine, lenis, card, txt };
+  return { $, $$, reduced, fine, lenis, card, txt, alt };
 })();

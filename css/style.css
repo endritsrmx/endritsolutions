@@ -230,6 +230,7 @@ button, .btn, summary, .form__topics label, .lang button, .top__menu, .wa {
   margin-left: -.04em;
 }
 .hero__line { display: block; }
+.hero__kicker { margin: 0 0 clamp(1.25rem, 2.5vw, 2rem); max-width: 30ch; font-size: var(--fs-lead); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; color: var(--cyan); text-wrap: balance; }
 .hero__foot {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem clamp(2rem, 6vw, 6rem);
   margin-top: clamp(2rem, 4.5vw, 3.5rem);

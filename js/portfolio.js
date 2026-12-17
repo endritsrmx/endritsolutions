@@ -1,7 +1,7 @@
 /* Projektseite: Raster, Filter (mit Flip-Animation), Detail-Dialog */
 (() => {
   'use strict';
-  const { $, $$, reduced, lenis, card, txt } = window.SITE;
+  const { $, $$, reduced, lenis, card, txt, alt } = window.SITE;
   const I = window.I18N;
   const DATA = window.PROJECTS || [];
   const grid = $('#grid'), empty = $('#empty');
@@ -79,22 +79,24 @@
   /* ---------- Detail-Dialog ---------- */
   const sheet = $('#sheet');
   let lastFocus = null;
+  // alt() liefert HTML-sicheren Text; für die alt-Eigenschaft zurückwandeln
+  const unesc = v => v.replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   function open(id, push = true) {
     const p = DATA.find(x => x.id === id);
     if (!p || !sheet) return;
     lastFocus = document.activeElement;
     const imgs = (p.images && p.images.length ? p.images : [p.cover]);
     const main = $('#sheetImg');
-    main.src = imgs[0]; main.alt = txt(p, 'title');
+    main.src = imgs[0]; main.alt = unesc(alt(p, 0));
     const th = $('#sheetThumbs');
     th.innerHTML = ''; th.classList.toggle('has-many', imgs.length > 1);
     if (imgs.length > 1) imgs.forEach((src, i) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', `${i + 1} / ${imgs.length}`);
+      b.type = 'button';
       if (i === 0) b.setAttribute('aria-current', 'true');
-      b.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+      b.innerHTML = `<img src="${src}" alt="${alt(p, i)}" loading="lazy">`;
       b.addEventListener('click', () => {
-        main.src = src; $$('button', th).forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true');
+        main.src = src; main.alt = unesc(alt(p, i)); $$('button', th).forEach(x => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true');
       });
       th.appendChild(b);
     });
