@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2219">
+<title>Silberlinde, Restaurant und Weinbar in Zürich</title>
+<meta name="description" content="Silberlinde ist ein fiktives gehobenes Restaurant in Zürich: saisonale Menüs, Weinkeller und Tischreservation. Eine Konzept-Demo von endrIT Solutions.">
+<link rel="preload" href="fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="Silberlinde, zum Anfang">
+      <span class="brand__name">Silberlinde</span>
+      <span class="brand__sub">Restaurant &amp; Weinbar</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#karte">Karte</a></li>
+        <li><a href="#kueche">Küche</a></li>
+        <li><a href="#anlaesse">Anlässe</a></li>
+        <li><a href="#besuch">Besuch</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sage" href="#reservieren">Tisch reservieren</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <p class="hero__kicker" data-hero-rest>Seefeld, Zürich</p>
+        <h1 class="hero__title" id="hero-title">Was die Saison bringt, kunstvoll auf den Teller.</h1>
+        <p class="hero__lead" data-hero-rest>Ein Menü in fünf oder sieben Gängen, gekocht mit dem, was Bauern und Fischer rund um den Zürichsee diese Woche liefern. Dazu 400 Weine aus unserem Keller.</p>
+        <div class="hero__ctas" data-hero-rest>
+          <a class="btn btn--sage" href="#reservieren">Tisch reservieren</a>
+          <a class="btn btn--ghost" href="#karte">Zur Karte</a>
+        </div>
+      </div>
+      <div class="hero__plate" data-hero-media>
+        <span class="hero__disc" aria-hidden="true"></span>
+        <img src="img/hero.webp" alt="Jakobsmuscheln mit Kräutern und Blüten auf einem dunklen Teller" width="2200" height="1467" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="values" aria-label="Was uns ausmacht">
+    <div class="wrap values__in">
+      <div class="value reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11zM12 21V9m0 4 3-3m-3 6-3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Aus der Region</h3><p>Zwölf Produzenten in 40 Kilometern</p>
+      </div>
+      <div class="value reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4 4 0 1 1 1.5-7.7 4 4 0 0 1 7 0A4 4 0 1 1 17 14v6H7zM7 17h10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Offene Küche</h3><p>Sie sehen, wer für Sie kocht</p>
+      </div>
+      <div class="value reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1 7a3 3 0 0 1-6 0zM12 13v7m-4 1h8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Weinkeller</h3><p>400 Positionen, viele aus der Schweiz</p>
+      </div>
+      <div class="value reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10M9 20v-5h6v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Privatsalon</h3><p>Für Anlässe bis 24 Gäste</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="karte" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow reveal">Unsere Karte</p>
+        <h2 class="h2" id="menu-title" data-split>Diese Woche aus der Küche</h2>
+      </div>
+      <div class="menu__grid">
+        <article class="dish reveal">
+          <img src="img/teller1.webp" alt="Rosa gebratenes Rindsfilet mit Kräutern und Kartoffelnest" width="1400" height="933" loading="lazy" decoding="async">
+          <div class="dish__body">
+            <h3>Rindsfilet vom Zürcher Oberland</h3>
+            <p>Kartoffelnest, junger Lauch, Jus vom Rotwein</p>
+            <p class="dish__price">CHF 58</p>
+          </div>
+        </article>
+        <article class="dish reveal">
+          <img src="img/teller2.webp" alt="Gelbe Ravioli mit Erbsen und Kräutern auf einem schwarzen Teller" width="1400" height="788" loading="lazy" decoding="async">
+          <div class="dish__body">
+            <h3>Ravioli mit Bergkäse</h3>
+            <p>Erbsen, Zitronenthymian, brauner Butter</p>
+            <p class="dish__price">CHF 36</p>
+          </div>
+        </article>
+        <article class="dish reveal">
+          <img src="img/teller3.webp" alt="Kalbsrücken mit Karotten und grünem Spargel" width="1400" height="933" loading="lazy" decoding="async">
+          <div class="dish__body">
+            <h3>Kalbsrücken aus dem Säuliamt</h3>
+            <p>Glasierte Karotten, grüner Spargel, Morchelrahm</p>
+            <p class="dish__price">CHF 54</p>
+          </div>
+        </article>
+        <article class="dish reveal">
+          <img src="img/teller4.webp" alt="Crevette und Fisch auf Kürbispüree auf einem türkisen Teller" width="1400" height="933" loading="lazy" decoding="async">
+          <div class="dish__body">
+            <h3>Zander aus dem Zürichsee</h3>
+            <p>Kürbis, Riesencrevette, Beurre blanc</p>
+            <p class="dish__price">CHF 49</p>
+          </div>
+        </article>
+      </div>
+      <div class="menu__more reveal">
+        <p>Menü in fünf Gängen <strong>CHF 128</strong>, in sieben Gängen <strong>CHF 165</strong>. Weinbegleitung ab CHF 78.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserve" id="reservieren" aria-labelledby="reserve-title">
+    <div class="wrap">
+      <div class="reserve__card">
+        <img class="reserve__img" src="img/kerzen.webp" alt="Gedeckter Tisch mit Kerzenleuchter und Weinflasche" width="1400" height="933" loading="lazy" decoding="async">
+        <div class="reserve__body">
+          <p class="eyebrow">Reservation</p>
+          <h2 class="h2" id="reserve-title" data-split>Ein guter Abend beginnt mit dem richtigen Tisch.</h2>
+          <form class="reserve__form" data-demo="Danke! Das ist eine Demo, deshalb wurde nichts reserviert. Hier würde die Bestätigung per E-Mail folgen." novalidate>
+            <div class="field">
+              <label for="r-date">Datum</label>
+              <input id="r-date" name="datum" type="date" required>
+            </div>
+            <div class="field">
+              <label for="r-time">Uhrzeit</label>
+              <select id="r-time" name="zeit" required>
+                <option value="">Wählen</option>
+                <option>18.00</option><option>18.30</option><option>19.00</option><option>19.30</option><option>20.00</option><option>20.30</option><option>21.00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-pers">Personen</label>
+              <select id="r-pers" name="personen" required>
+                <option value="">Wählen</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 oder mehr</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-mail">E-Mail</label>
+              <input id="r-mail" name="email" type="email" autocomplete="email" autocapitalize="none" enterkeyhint="send" required>
+            </div>
+            <div class="reserve__end">
+              <button class="btn btn--sage" type="submit">Tisch anfragen</button>
+              <p class="form__help" role="status" aria-live="polite">Bestätigung innert 2 Stunden, auch am Wochenende.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers" aria-label="Silberlinde in Zahlen">
+    <div class="wrap numbers__in">
+      <div class="num reveal"><strong>16</strong><span>Punkte im Gourmetführer</span></div>
+      <div class="num reveal"><strong>12</strong><span>Produzenten aus der Region</span></div>
+      <div class="num reveal"><strong>400</strong><span>Weine im Keller</span></div>
+      <div class="num reveal"><strong>48</strong><span>Plätze im Saal</span></div>
+    </div>
+  </section>
+
+  <section class="chef" id="kueche" aria-labelledby="chef-title">
+    <div class="wrap chef__in">
+      <figure class="chef__img reveal">
+        <img src="img/koch.webp" alt="Koch richtet ein Fleischgericht mit Sauce auf dem Teller an" width="1400" height="933" loading="lazy" decoding="async">
+      </figure>
+      <div class="chef__text">
+        <p class="eyebrow reveal">Die Küche</p>
+        <h2 class="h2" id="chef-title" data-split>Gekocht wird, was heute am besten ist.</h2>
+        <p class="reveal">Unsere Karte wechselt jede Woche. Was der Bauer am Montag bringt, steht am Mittwoch auf dem Teller. Fleisch kaufen wir ganz und verarbeiten es vollständig, Gemüse kommt mit Erde an den Wurzeln.</p>
+        <p class="reveal">Am Küchentresen sitzen Sie direkt am Pass und schauen dem Team beim Anrichten zu. Vier Plätze, nur auf Anfrage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="events" id="anlaesse" aria-labelledby="events-title">
+    <div class="wrap events__in">
+      <div class="events__text">
+        <p class="eyebrow reveal">Anlässe</p>
+        <h2 class="h2" id="events-title" data-split>Der Salon für Ihre Gäste.</h2>
+        <p class="reveal">Geschäftsessen, Geburtstage, Hochzeiten im kleinen Kreis: Im Privatsalon mit eigenem Eingang decken wir für bis zu 24 Personen. Das Menü stellen wir mit Ihnen zusammen.</p>
+        <a class="btn btn--ghost reveal" href="#reservieren" data-pick="#r-pers=7 oder mehr">Anlass anfragen</a>
+      </div>
+      <figure class="events__img reveal">
+        <img src="img/saal.webp" alt="Festlich gedeckter Saal mit Weingläsern und Kerzen" width="1400" height="933" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" id="besuch">
+  <div class="wrap foot__in">
+    <div>
+      <a class="brand brand--foot" href="#main" aria-label="Silberlinde, zum Anfang">
+        <span class="brand__name">Silberlinde</span>
+        <span class="brand__sub">Restaurant &amp; Weinbar</span>
+      </a>
+      <p class="foot__claim">Saisonal kochen, gut einschenken, Zeit lassen.</p>
+    </div>
+    <div>
+      <h3>Öffnungszeiten</h3>
+      <dl class="hours">
+        <div><dt>Di bis Do</dt><dd>18.00 bis 23.00</dd></div>
+        <div><dt>Fr und Sa</dt><dd>12.00 bis 14.00, 18.00 bis 24.00</dd></div>
+        <div><dt>So und Mo</dt><dd>geschlossen</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Besuch</h3>
+      <p>Seefeld, Zürich<br>Tram 2 und 4 bis Feldeggstrasse</p>
+      <p class="foot__tel">044 000 00 00</p>
+    </div>
+    <div class="foot__small">
+      <p>Silberlinde ist eine fiktive Marke. Gerichte, Preise, Bewertungen und Telefonnummer sind Beispielinhalte.</p>
+      <p>Fotos: Collab Media, Rachel Claire, Change C.C, Rene Terp, Adriano Bragi, Alexandra Kollstrem, Andrea Piacquadio und Willians Huerta auf <a href="https://www.pexels.com/">Pexels</a> (<a href="https://www.pexels.com/de-de/lizenz/">Pexels-Lizenz</a>). Zugeschnitten und verkleinert.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-band" role="note">Konzept-Demo von endrIT Solutions · fiktive Marke <a href="https://endr-it.ch/projekte.html">Zu endr-it.ch</a></div>
+
+<script src="../../js/vendor/gsap.min.js" defer></script>
+<script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../js/vendor/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

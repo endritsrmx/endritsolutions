@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0C11">
+<title>Nachtblau Chauffeur Service, Limousine mit Fahrer in Zürich</title>
+<meta name="description" content="Nachtblau ist ein fiktiver Chauffeur-Service in Zürich: Flughafentransfer, Geschäftsfahrten und Anlässe mit Limousine und Fahrer. Eine Konzept-Demo von endrIT Solutions.">
+<link rel="preload" href="fonts/sora-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="Nachtblau Chauffeur Service, zum Anfang">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M20 4a11 11 0 1 0 4 15A9 9 0 0 1 20 4z" fill="#2F6BFF"/></svg>
+      <span>Nachtblau</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#fahrten">Fahrten</a></li>
+        <li><a href="#flotte">Flotte</a></li>
+        <li><a href="#flughafen">Flughafen</a></li>
+        <li><a href="#ablauf">Ablauf</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--blue" href="#buchen">Fahrt buchen</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <img class="hero__img" data-hero-media src="img/hero.webp" alt="Schwarze Limousine mit eingeschalteten Scheinwerfern in einer verschneiten Nacht" width="2200" height="1466" fetchpriority="high">
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <p class="hero__kicker" data-hero-rest>Chauffeur Service Zürich, rund um die Uhr</p>
+      <h1 class="hero__title" id="hero-title">Ankommen, ohne an die Fahrt zu denken.</h1>
+      <p class="hero__lead" data-hero-rest>Limousine mit Fahrer für Flughafen, Termine und Anlässe. Fester Preis, Wartezeit inklusive.</p>
+    </div>
+    <div class="wrap">
+      <form class="book" id="buchen" data-hero-rest data-demo="Danke! Das ist eine Demo, deshalb wurde nichts gebucht. Hier käme die Bestätigung mit Fahrername und Fahrzeug." novalidate>
+        <div class="field">
+          <label for="b-von">Abholung</label>
+          <input id="b-von" name="von" type="text" placeholder="Adresse oder Hotel" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="b-nach">Ziel</label>
+          <input id="b-nach" name="nach" type="text" placeholder="z. B. Flughafen Zürich" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="b-datum">Datum</label>
+          <input id="b-datum" name="datum" type="date" required>
+        </div>
+        <div class="field">
+          <label for="b-zeit">Zeit</label>
+          <input id="b-zeit" name="zeit" type="time" required>
+        </div>
+        <div class="field">
+          <label for="b-klasse">Klasse</label>
+          <select id="b-klasse" name="klasse">
+            <option>Business</option>
+            <option>First</option>
+            <option>Van bis 7 Personen</option>
+          </select>
+        </div>
+        <button class="btn btn--blue" type="submit">Preis anfragen</button>
+        <p class="form__help book__help" role="status" aria-live="polite">Fixpreis innert 15 Minuten, auch nachts.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="rides" id="fahrten" aria-labelledby="rides-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="rides-title" data-split>Wofür Sie uns rufen</h2>
+        <p class="reveal">Ein Fahrer, der Ihren Namen kennt, das Gepäck trägt und weiss, wann er schweigen soll.</p>
+      </div>
+      <div class="rides__grid">
+        <article class="ride reveal">
+          <span class="ride__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 16l20-6-2-3-6 2-6-6-2 1 3 6-5 2-2-2-1 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 21h18" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <h3>Flughafentransfer</h3>
+          <p>Wir verfolgen Ihren Flug und warten in der Ankunftshalle, auch bei Verspätung.</p>
+        </article>
+        <article class="ride reveal">
+          <span class="ride__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM9 7V5h6v2M4 12h16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <h3>Geschäftsfahrten</h3>
+          <p>Ruhiger Fond mit WLAN und Ladekabeln. Rechnung monatlich auf Ihre Firma.</p>
+        </article>
+        <article class="ride reveal">
+          <span class="ride__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.3l6-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <h3>Anlässe und Hochzeiten</h3>
+          <p>Gästeshuttle oder die eine Fahrt zum Standesamt, auf Wunsch mit Blumenschmuck.</p>
+        </article>
+        <article class="ride reveal">
+          <span class="ride__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <h3>Stundenweise</h3>
+          <p>Fahrer und Wagen für den ganzen Tag, ab drei Stunden. Ideal für Roadshows.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fleet" id="flotte" aria-labelledby="fleet-title">
+    <div class="wrap">
+      <div class="fleet__head">
+        <h2 class="h2" id="fleet-title" data-split>Die Flotte</h2>
+        <div class="fleet__tabs" role="tablist" aria-label="Fahrzeugklasse">
+          <button type="button" role="tab" id="f-t1" aria-controls="f-p1" aria-selected="true">Business</button>
+          <button type="button" role="tab" id="f-t2" aria-controls="f-p2" aria-selected="false" tabindex="-1">First</button>
+        </div>
+      </div>
+      <div class="car" role="tabpanel" id="f-p1" aria-labelledby="f-t1" tabindex="0">
+        <img src="img/seite.webp" alt="Schwarze Limousine in der Seitenansicht vor einer Granitmauer" width="1400" height="788" loading="lazy" decoding="async">
+        <div class="car__info">
+          <h3>Business-Limousine</h3>
+          <p>Die elegante Wahl für Termine und Transfers. Leise, geräumig, mit getönten Scheiben.</p>
+          <dl class="car__specs">
+            <div><dt>Gäste</dt><dd>bis 3</dd></div>
+            <div><dt>Koffer</dt><dd>3 grosse</dd></div>
+            <div><dt>Ab</dt><dd>CHF 95</dd></div>
+          </dl>
+          <a class="btn btn--line" href="#buchen" data-pick="#b-klasse=Business">Business wählen</a>
+        </div>
+      </div>
+      <div class="car" role="tabpanel" id="f-p2" aria-labelledby="f-t2" tabindex="0" hidden>
+        <img src="img/fond.webp" alt="Fond einer Limousine mit schwarzen Ledersitzen und roter Ziernaht" width="1400" height="934" loading="lazy" decoding="async">
+        <div class="car__info">
+          <h3>First-Class-Limousine</h3>
+          <p>Mehr Beinfreiheit, Sitzheizung und Massage im Fond. Für lange Strecken und besondere Gäste.</p>
+          <dl class="car__specs">
+            <div><dt>Gäste</dt><dd>bis 3</dd></div>
+            <div><dt>Koffer</dt><dd>2 grosse</dd></div>
+            <div><dt>Ab</dt><dd>CHF 145</dd></div>
+          </dl>
+          <a class="btn btn--line" href="#buchen" data-pick="#b-klasse=First">First wählen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="airport" id="flughafen" aria-labelledby="airport-title">
+    <div class="wrap airport__in">
+      <figure class="airport__img reveal">
+        <img src="img/flughafen.webp" alt="Flugzeug am Gate in der Abenddämmerung" width="1400" height="934" loading="lazy" decoding="async">
+      </figure>
+      <div class="airport__text">
+        <h2 class="h2" id="airport-title" data-split>Fixpreise zum Flughafen Zürich</h2>
+        <p class="reveal">Inklusive 45 Minuten Wartezeit bei der Ankunft, Parkgebühren und Gepäckservice.</p>
+        <ul class="prices reveal">
+          <li><span>Zürich Stadt</span><strong>CHF 95</strong></li>
+          <li><span>Zug und Luzern</span><strong>CHF 180</strong></li>
+          <li><span>Basel</span><strong>CHF 260</strong></li>
+          <li><span>St. Moritz</span><strong>CHF 690</strong></li>
+        </ul>
+        <p class="prices__note reveal">Business-Klasse, pro Fahrt, inkl. MWST.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="ablauf" aria-labelledby="steps-title">
+    <div class="wrap steps__in">
+      <figure class="steps__img reveal">
+        <img src="img/tuer.webp" alt="Chauffeur im Anzug öffnet einer Geschäftsfrau die hintere Wagentür" width="1400" height="935" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <h2 class="h2" id="steps-title" data-split>So einfach geht es</h2>
+        <ol class="steps__list">
+          <li class="reveal"><h3>Anfragen</h3><p>Strecke und Zeit eingeben. Sie erhalten einen Fixpreis.</p></li>
+          <li class="reveal"><h3>Bestätigen</h3><p>Am Vorabend kommen Name und Telefonnummer Ihres Fahrers.</p></li>
+          <li class="reveal"><h3>Einsteigen</h3><p>Der Wagen wartet zehn Minuten vor der Zeit. Bezahlt wird per Rechnung oder Karte.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <img class="cta__img" src="img/fahrt.webp" alt="Limousine fährt nachts mit Bewegungsunschärfe durch die Stadt" width="1400" height="933" loading="lazy" decoding="async">
+    <div class="wrap cta__in">
+      <h2 class="h2" id="cta-title">Heute Nacht noch unterwegs?</h2>
+      <p>Wir fahren auch kurzfristig, rund um die Uhr.</p>
+      <a class="btn btn--blue" href="#buchen">Fahrt anfragen</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <a class="brand" href="#main" aria-label="Nachtblau Chauffeur Service, zum Anfang">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M20 4a11 11 0 1 0 4 15A9 9 0 0 1 20 4z" fill="#2F6BFF"/></svg>
+        <span>Nachtblau</span>
+      </a>
+      <p class="foot__claim">Chauffeur Service in Zürich und der ganzen Schweiz.</p>
+    </div>
+    <div><h3>Disposition</h3><p class="foot__big">044 000 00 00</p><p>24 Stunden, 7 Tage</p></div>
+    <div><h3>Garage</h3><p>Zürich Nord<br>Nähe Flughafen</p></div>
+    <div class="foot__small">
+      <p>Nachtblau ist eine fiktive Marke. Preise, Fahrzeuge und Telefonnummer sind Beispielinhalte. Markenzeichen auf den Fahrzeugfotos sind unkenntlich gemacht.</p>
+      <p>Fotos: Cara Denison, Oli Liao, Pavel Danilyuk, Izaz Ali, ArtHouse Studio und Антон Злобин auf <a href="https://www.pexels.com/">Pexels</a> (<a href="https://www.pexels.com/de-de/lizenz/">Pexels-Lizenz</a>). Zugeschnitten, verkleinert und retuschiert.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-band" role="note">Konzept-Demo von endrIT Solutions · fiktive Marke <a href="https://endr-it.ch/projekte.html">Zu endr-it.ch</a></div>
+
+<script src="../../js/vendor/gsap.min.js" defer></script>
+<script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../js/vendor/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

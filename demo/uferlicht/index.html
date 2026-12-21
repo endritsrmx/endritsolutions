@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1418">
+<title>Uferlicht Immobilien, Wohneigentum am Zugersee</title>
+<meta name="description" content="Uferlicht Immobilien ist ein fiktiver Immobilienmakler am Zugersee: ausgewählte Objekte, Verkauf und kostenlose Bewertung. Eine Konzept-Demo von endrIT Solutions.">
+<link rel="preload" href="fonts/bodoni-moda-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="Uferlicht Immobilien, zum Anfang">Uferlicht<span>Immobilien</span></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#objekte">Objekte</a></li>
+        <li><a href="#verkaufen">Verkaufen</a></li>
+        <li><a href="#region">Region</a></li>
+        <li><a href="#bewertung">Bewertung</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--line" href="#bewertung">Kostenlos bewerten</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <img class="hero__img" data-hero-media src="img/hero.webp" alt="Beleuchtetes Haus am Waldrand, das sich im ruhigen See spiegelt" width="2200" height="1467" fetchpriority="high">
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <p class="hero__kicker" data-hero-rest>Zug, Walchwil, Cham und Risch</p>
+      <h1 class="hero__title" id="hero-title">Ein Zuhause, in dem das Licht vom See kommt.</h1>
+      <div class="hero__foot" data-hero-rest>
+        <p>Seit 2004 vermitteln wir Häuser und Wohnungen rund um den Zugersee. Diskret, persönlich und mit einem Blick für das, was ein Objekt besonders macht.</p>
+        <a class="btn btn--sand" href="#objekte">Objekte ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Uferlicht in Zahlen">
+    <div class="wrap facts__in">
+      <div class="reveal"><strong>320+</strong><span>vermittelte Objekte</span></div>
+      <div class="reveal"><strong>94 Tage</strong><span>bis zum Verkauf im Schnitt</span></div>
+      <div class="reveal"><strong>21</strong><span>Jahre am Zugersee</span></div>
+    </div>
+  </section>
+
+  <section class="listings" id="objekte" aria-labelledby="list-title">
+    <div class="wrap">
+      <div class="listings__head">
+        <h2 class="h2" id="list-title" data-split>Ausgewählte Objekte</h2>
+        <div class="filter" role="tablist" aria-label="Objekte filtern" data-items=".obj">
+          <button type="button" role="tab" aria-selected="true" data-filter="">Alle</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="haus">Häuser</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="wohnung">Wohnungen</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-filter="see">Mit Seesicht</button>
+        </div>
+      </div>
+      <div class="listings__grid" aria-live="polite">
+        <article class="obj obj--wide reveal" data-tags="haus see">
+          <div class="obj__img"><img src="img/villa.webp" alt="Moderne helle Villa mit Pool und Garten" width="1400" height="809" loading="lazy" decoding="async"><span class="obj__tag">Neu</span></div>
+          <div class="obj__body">
+            <p class="obj__place">Walchwil</p>
+            <h3>Villa mit Pool über dem See</h3>
+            <ul class="obj__meta"><li>7½ Zimmer</li><li>312 m²</li><li>Parzelle 1180 m²</li></ul>
+            <p class="obj__price">CHF 6 450 000</p>
+          </div>
+        </article>
+        <article class="obj reveal" data-tags="haus">
+          <div class="obj__img"><img src="img/pavillon.webp" alt="Flaches Haus mit Holzfassade, Terrasse und Pool" width="1400" height="933" loading="lazy" decoding="async"></div>
+          <div class="obj__body">
+            <p class="obj__place">Cham</p>
+            <h3>Pavillon mit Gartenpool</h3>
+            <ul class="obj__meta"><li>5½ Zimmer</li><li>184 m²</li></ul>
+            <p class="obj__price">CHF 2 890 000</p>
+          </div>
+        </article>
+        <article class="obj reveal" data-tags="wohnung see">
+          <div class="obj__img"><img src="img/stadt.webp" alt="Helles Wohnzimmer mit Fensterfront und Blick auf die Stadt" width="1400" height="1050" loading="lazy" decoding="async"><span class="obj__tag">Reserviert</span></div>
+          <div class="obj__body">
+            <p class="obj__place">Zug, Seepromenade</p>
+            <h3>Attika mit Fensterfront</h3>
+            <ul class="obj__meta"><li>4½ Zimmer</li><li>146 m²</li></ul>
+            <p class="obj__price">CHF 3 180 000</p>
+          </div>
+        </article>
+        <article class="obj reveal" data-tags="wohnung">
+          <div class="obj__img"><img src="img/kueche.webp" alt="Moderne Küche mit dunkler Steinplatte und kupferfarbenen Fronten" width="1400" height="933" loading="lazy" decoding="async"></div>
+          <div class="obj__body">
+            <p class="obj__place">Risch-Rotkreuz</p>
+            <h3>Neubauwohnung im Erstbezug</h3>
+            <ul class="obj__meta"><li>3½ Zimmer</li><li>108 m²</li></ul>
+            <p class="obj__price">CHF 1 240 000</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sell" id="verkaufen" aria-labelledby="sell-title">
+    <div class="wrap sell__in">
+      <figure class="sell__img reveal">
+        <img src="img/schluessel.webp" alt="Hand übergibt einen Schlüsselbund" width="1400" height="934" loading="lazy" decoding="async">
+      </figure>
+      <div class="sell__text">
+        <h2 class="h2" id="sell-title" data-split>Verkaufen mit Ruhe und dem richtigen Preis.</h2>
+        <ol class="sell__steps">
+          <li class="reveal"><h3>Bewertung</h3><p>Wir besichtigen Ihr Objekt und nennen einen Preis, den der Markt auch zahlt.</p></li>
+          <li class="reveal"><h3>Inszenierung</h3><p>Fotos, Film und Grundrisse, die zeigen, wie es sich dort lebt.</p></li>
+          <li class="reveal"><h3>Diskrete Vermarktung</h3><p>Zuerst an vorgemerkte Käufer, erst danach öffentlich, wenn Sie das möchten.</p></li>
+          <li class="reveal"><h3>Übergabe</h3><p>Wir begleiten bis zur Beurkundung und zur Schlüsselübergabe.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="region" id="region" aria-labelledby="region-title">
+    <img class="region__img" src="img/region.webp" alt="Bergsee mit Wiesen, Holzhütten und Alpenkette im Abendlicht" width="1400" height="933" loading="lazy" decoding="async">
+    <div class="wrap region__in">
+      <div class="region__card reveal">
+        <h2 class="h2" id="region-title">Jede Bucht am See kennen wir.</h2>
+        <p>Steuern, Schulen, Bauzonen und die Strassen, an denen es abends ruhig wird: Unser Team wohnt selbst hier und weiss, was ein Ort wirklich zu bieten hat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="value" id="bewertung" aria-labelledby="value-title">
+    <div class="wrap value__in">
+      <div class="value__text">
+        <h2 class="h2" id="value-title" data-split>Ihre Immobilie, kostenlos bewertet.</h2>
+        <p class="reveal">Erhalten Sie eine kostenlose Einschätzung innert 48 Stunden. Unverbindlich und vertraulich.</p>
+      </div>
+      <form class="value__form" data-demo="Danke! Das ist eine Demo, deshalb wurde nichts gesendet. Hier würde sich Uferlicht innert 48 Stunden melden." novalidate>
+        <div class="field">
+          <label for="v-art">Objektart</label>
+          <select id="v-art" name="art" required>
+            <option value="">Bitte wählen</option>
+            <option>Einfamilienhaus</option>
+            <option>Eigentumswohnung</option>
+            <option>Mehrfamilienhaus</option>
+            <option>Bauland</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="v-ort">Ort</label>
+          <input id="v-ort" name="ort" type="text" autocomplete="address-level2" required>
+        </div>
+        <div class="field">
+          <label for="v-name">Name</label>
+          <input id="v-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="v-mail">E-Mail</label>
+          <input id="v-mail" name="email" type="email" autocomplete="email" autocapitalize="none" enterkeyhint="send" required>
+        </div>
+        <div class="value__end">
+          <button class="btn btn--sand" type="submit">Bewertung anfragen</button>
+          <p class="form__help" role="status" aria-live="polite">Ihre Angaben bleiben bei uns.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <a class="brand" href="#main" aria-label="Uferlicht Immobilien, zum Anfang">Uferlicht<span>Immobilien</span></a>
+      <p class="foot__claim">Wohneigentum am Zugersee, seit 2004.</p>
+    </div>
+    <div>
+      <h3>Büro</h3>
+      <p>Altstadt, Zug<br>Mo bis Fr, 8.30 bis 18.00</p>
+    </div>
+    <div>
+      <h3>Kontakt</h3>
+      <p class="foot__big">041 000 00 00</p>
+    </div>
+    <div class="foot__small">
+      <p>Uferlicht Immobilien ist eine fiktive Marke. Objekte, Preise, Kennzahlen und Telefonnummer sind Beispielinhalte.</p>
+      <p>Fotos: eberhard grossgasteiger, Rana Matloob Hussain, Quang Nguyen Vinh, Lucca Belliboni, Max Vakhtbovych, Mateusz Sałaciak und Jakub Zerdzicki auf <a href="https://www.pexels.com/">Pexels</a> (<a href="https://www.pexels.com/de-de/lizenz/">Pexels-Lizenz</a>). Zugeschnitten und verkleinert.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-band" role="note">Konzept-Demo von endrIT Solutions · fiktive Marke <a href="https://endr-it.ch/projekte.html">Zu endr-it.ch</a></div>
+
+<script src="../../js/vendor/gsap.min.js" defer></script>
+<script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../js/vendor/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

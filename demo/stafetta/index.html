@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EEF2F7">
+<title>Stafetta Logistik AG, Transport und Lager ab Olten</title>
+<meta name="description" content="Stafetta Logistik ist ein fiktives Transport- und Lagerunternehmen in Olten: Stückgut, Komplettladungen, Lager und Verzollung. Eine Konzept-Demo von endrIT Solutions.">
+<link rel="preload" href="fonts/onest-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main" aria-label="Stafetta Logistik, zum Anfang">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6A1A"/><path d="M8 20h9l4-8h3M8 15h6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Stafetta<span class="brand__sub">Logistik AG</span></span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#rechner">Richtpreis</a></li>
+        <li><a href="#vorteile">Warum wir</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--dark" href="#rechner">Offerte rechnen</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero__frame">
+        <img class="hero__img" data-hero-media src="img/hero.webp" alt="Zwei Lastwagen auf einer Passstrasse vor bewaldeten Bergen" width="2200" height="1467" fetchpriority="high">
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__content">
+          <p class="chip" data-hero-rest><span class="chip__dot" aria-hidden="true"></span>Heute 214 Fahrzeuge unterwegs</p>
+          <h1 class="hero__title" id="hero-title">Ihre Ware, pünktlich durch die ganze Schweiz.</h1>
+          <p class="hero__lead" data-hero-rest>Stückgut, Komplettladungen und Lager aus einer Hand. Mit fester Ansprechperson und Sendungsverfolgung in Echtzeit.</p>
+          <div class="hero__ctas" data-hero-rest>
+            <a class="btn btn--orange" href="#rechner">Richtpreis berechnen</a>
+            <a class="btn btn--glass" href="#leistungen">Leistungen ansehen</a>
+          </div>
+        </div>
+        <dl class="hero__stats" data-hero-rest>
+          <div><dt>Zustellquote am Folgetag</dt><dd>98,7 %</dd></div>
+          <div><dt>Lagerfläche in Olten</dt><dd>38 000 m²</dd></div>
+          <div><dt>Sendungen pro Jahr</dt><dd>1,2 Mio.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="leistungen" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="services-title" data-split>Was wir für Sie bewegen</h2>
+        <p class="sec-head__text reveal">Vom einzelnen Paket bis zur Lagerlogistik für den ganzen Onlineshop. Sie wählen, wir planen die Route.</p>
+      </div>
+      <div class="services__grid">
+        <article class="svc svc--photo reveal">
+          <img src="img/lkw.webp" alt="Sattelzug auf einer Landstrasse bei Gegenlicht" width="1400" height="1050" loading="lazy" decoding="async">
+          <div class="svc__body">
+            <h3>Komplettladungen</h3>
+            <p>Bis 33 Paletten direkt ab Rampe, ohne Umladen. Auch mit Hebebühne oder Kühlung.</p>
+          </div>
+        </article>
+        <article class="svc reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <h3>Stückgut</h3>
+          <p>Einzelne Paletten und Kolli, Zustellung schweizweit am nächsten Werktag.</p>
+          <a class="svc__link" href="#rechner" data-pick="#c-art=Stückgut">Preis rechnen</a>
+        </article>
+        <article class="svc reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M7 21v-8h10v8M7 17h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <h3>Lager und Fulfillment</h3>
+          <p>Einlagern, kommissionieren, verpacken und versenden. Mit Anbindung an Ihren Shop.</p>
+          <a class="svc__link" href="#rechner" data-pick="#c-art=Lager">Preis rechnen</a>
+        </article>
+        <article class="svc reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <h3>Verzollung</h3>
+          <p>Import und Export mit der EU, Dokumente und Abfertigung durch unser Zollteam.</p>
+        </article>
+        <article class="svc svc--dark reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <h3>Express in 4 Stunden</h3>
+          <p>Ersatzteile und dringende Lieferungen mit Direktfahrt im Kleintransporter.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="rechner" aria-labelledby="calc-title">
+    <div class="wrap calc__in">
+      <div class="calc__intro">
+        <h2 class="h2" id="calc-title" data-split>Richtpreis in 30 Sekunden</h2>
+        <p class="reveal">Geben Sie Strecke und Menge ein. Sie sehen sofort einen Richtpreis und können die Offerte mit einem Klick anfragen.</p>
+        <ul class="calc__list reveal">
+          <li>Preise exkl. MWST, inkl. Treibstoffzuschlag</li>
+          <li>Verbindliche Offerte innert 2 Stunden</li>
+          <li>Keine Mindestmenge</li>
+        </ul>
+      </div>
+      <form class="calc__card" id="calc" data-demo="Danke! Das ist eine Demo, deshalb wurde nichts gesendet. Hier würde die verbindliche Offerte folgen." novalidate>
+        <div class="calc__route">
+          <div class="field">
+            <label for="c-von">Von (PLZ oder Ort)</label>
+            <input id="c-von" name="von" type="text" value="4600 Olten" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="c-nach">Nach (PLZ oder Ort)</label>
+            <input id="c-nach" name="nach" type="text" placeholder="z. B. 1003 Lausanne" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="calc__row">
+          <div class="field">
+            <label for="c-art">Art</label>
+            <select id="c-art" name="art">
+              <option>Stückgut</option>
+              <option>Komplettladung</option>
+              <option>Express</option>
+              <option>Lager</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-pal">Paletten</label>
+            <input id="c-pal" name="paletten" type="number" inputmode="numeric" min="1" max="33" value="4">
+          </div>
+        </div>
+        <div class="calc__result" aria-live="polite">
+          <span>Richtpreis</span>
+          <strong id="c-preis">CHF 412</strong>
+          <small id="c-info">Zustellung am nächsten Werktag</small>
+        </div>
+        <div class="field">
+          <label for="c-mail">E-Mail für die Offerte</label>
+          <input id="c-mail" name="email" type="email" autocomplete="email" autocapitalize="none" enterkeyhint="send" required>
+        </div>
+        <button class="btn btn--orange btn--full" type="submit">Offerte anfragen</button>
+        <p class="form__help" role="status" aria-live="polite">Beispielrechnung. Der echte Preis hängt von Strecke und Gewicht ab.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="adv" id="vorteile" aria-labelledby="adv-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="adv-title" data-split>Darum fahren Firmen mit uns</h2>
+      </div>
+      <div class="adv__grid">
+        <figure class="adv__photo adv__photo--tall reveal">
+          <img src="img/lager.webp" alt="Hochregallager mit Gabelstapler und gestapelter Ware" width="1400" height="933" loading="lazy" decoding="async">
+          <figcaption>Hochregallager Olten, 24 000 Palettenplätze</figcaption>
+        </figure>
+        <div class="adv__card reveal">
+          <strong>24/7</strong>
+          <h3>Disposition rund um die Uhr</h3>
+          <p>Ein Mensch am Telefon, auch nachts und am Wochenende.</p>
+        </div>
+        <div class="adv__card adv__card--orange reveal">
+          <strong>1</strong>
+          <h3>Feste Ansprechperson</h3>
+          <p>Kein Callcenter. Ihre Disponentin kennt Ihre Rampe und Ihre Zeiten.</p>
+        </div>
+        <div class="adv__card reveal">
+          <strong>Live</strong>
+          <h3>Sendungsverfolgung</h3>
+          <p>Jede Palette mit Standort und geplanter Ankunft, auch per SMS.</p>
+        </div>
+        <figure class="adv__photo reveal">
+          <img src="img/team.webp" alt="Zwei Mitarbeiter laden Kartons aus einem Lieferwagen" width="1400" height="933" loading="lazy" decoding="async">
+          <figcaption>Eigene Fahrer, keine Subunternehmer-Ketten</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" aria-labelledby="steps-title">
+    <div class="wrap steps__in">
+      <h2 class="h2" id="steps-title" data-split>So läuft Ihr Auftrag</h2>
+      <ol class="steps__list">
+        <li class="reveal"><span>1</span><h3>Anfragen</h3><p>Richtpreis rechnen oder anrufen.</p></li>
+        <li class="reveal"><span>2</span><h3>Abholen</h3><p>Wir holen im gewünschten Zeitfenster ab.</p></li>
+        <li class="reveal"><span>3</span><h3>Verfolgen</h3><p>Sie sehen jederzeit, wo die Ware ist.</p></li>
+        <li class="reveal"><span>4</span><h3>Zustellen</h3><p>Mit Unterschrift und Foto als Nachweis.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="areal" aria-labelledby="areal-title">
+    <div class="wrap">
+      <div class="areal__frame reveal">
+        <img src="img/areal.webp" alt="Luftaufnahme eines Logistikzentrums mit grossen Hallen" width="1400" height="1050" loading="lazy" decoding="async">
+        <div class="areal__card">
+          <h2 class="h2" id="areal-title">Mitten in der Schweiz, an der A1 und A2.</h2>
+          <p>Von Olten erreichen wir 80 Prozent der Schweizer Bevölkerung in unter zwei Stunden.</p>
+          <a class="btn btn--orange" href="#rechner">Jetzt Richtpreis rechnen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" id="kontakt">
+  <div class="wrap foot__in">
+    <div>
+      <a class="brand brand--foot" href="#main" aria-label="Stafetta Logistik, zum Anfang">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FF6A1A"/><path d="M8 20h9l4-8h3M8 15h6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Stafetta<span class="brand__sub">Logistik AG</span></span>
+      </a>
+      <p class="foot__claim">Transport, Lager und Verzollung ab Olten.</p>
+    </div>
+    <div>
+      <h3>Disposition</h3>
+      <p class="foot__big">062 000 00 00</p>
+      <p>Rund um die Uhr erreichbar</p>
+    </div>
+    <div>
+      <h3>Standort</h3>
+      <p>Industriestrasse, Olten<br>Rampen 1 bis 24</p>
+    </div>
+    <div class="foot__small">
+      <p>Stafetta Logistik AG ist eine fiktive Marke. Kennzahlen, Preise und Telefonnummer sind Beispielinhalte.</p>
+      <p>Fotos: Yasin Onuş, hitesh Sarain, Willians Huerta, Altaf Shah und Tiger Lily auf <a href="https://www.pexels.com/">Pexels</a> (<a href="https://www.pexels.com/de-de/lizenz/">Pexels-Lizenz</a>). Zugeschnitten und verkleinert.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-band" role="note">Konzept-Demo von endrIT Solutions · fiktive Marke <a href="https://endr-it.ch/projekte.html">Zu endr-it.ch</a></div>
+
+<script src="../../js/vendor/gsap.min.js" defer></script>
+<script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../../js/vendor/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+<script src="rechner.js" defer></script>
+</body>
+</html>

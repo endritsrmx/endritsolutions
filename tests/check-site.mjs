@@ -82,12 +82,14 @@ const checks = {
 
   removedProjects() {
     const fails = [];
-    const gone = ['mirabelle', 'salon-kante', 'fasertal'];
+    const gone = ['mirabelle', 'salon-kante', 'fasertal', 'quetsch-web', 'salon-scheitel-web', 'lotrecht-bau-web', 'quetsch-social', 'salon-scheitel-social'];
     for (const p of loadProjects()) if (gone.includes(p.id)) fails.push(`Projekt ${p.id} noch vorhanden`);
     const dir = abs('assets/projekte');
     if (fs.existsSync(dir))
       for (const f of fs.readdirSync(dir))
-        if (/^(mirabelle|kante|fasertal)-/.test(f)) fails.push(`Datei assets/projekte/${f} noch vorhanden`);
+        if (/^(mirabelle|kante|fasertal|quetsch|salon-scheitel|lotrecht-bau)-/.test(f)) fails.push(`Datei assets/projekte/${f} noch vorhanden`);
+    for (const d of ['quetsch', 'salon-scheitel', 'lotrecht-bau'])
+      if (fs.existsSync(abs(`demo/${d}`))) fails.push(`Ordner demo/${d} noch vorhanden`);
     return fails;
   },
 
@@ -149,8 +151,8 @@ const checks = {
     const web = P.filter((p) => p.category === 'web' && p.example === true && /^https:\/\/endr-it\.ch\/demo\//.test(p.link || '')).length;
     const social = P.filter((p) => p.category === 'social' && p.example === true).length;
     const it = P.filter((p) => p.category === 'it' && p.example === true).length;
-    if (web !== 6) fails.push(`web-Demos mit Demo-Link: ${web}, erwartet 6`);
-    if (social !== 3) fails.push(`social-Beispiele: ${social}, erwartet 3`);
+    if (web !== 9) fails.push(`web-Demos mit Demo-Link: ${web}, erwartet 9`);
+    if (social !== 1) fails.push(`social-Beispiele: ${social}, erwartet 1`);
     if (it !== 2) fails.push(`it-Beispiele: ${it}, erwartet 2`);
     return fails;
   },
