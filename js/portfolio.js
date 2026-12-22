@@ -148,6 +148,7 @@
 
   /* ---------- Start ---------- */
   build(); counts(); apply(false);
+  grid.classList.add('is-ready');
   I.onChange(() => { build(); apply(false); });
 
   if (window.gsap && !reduced) {

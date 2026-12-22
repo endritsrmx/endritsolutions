@@ -6,6 +6,7 @@ Kein Build-Schritt, alles liegt lokal: Schriften, GSAP, Lenis. Es wird nichts an
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Startseite (One-Page) |
+| `it-support-aarau.html`, `webdesign-aarau.html`, `social-media-aarau.html` | Leistungsseiten für die Region (nur Deutsch, Texte direkt in der Datei) |
 | `projekte.html` | Portfolio mit Raster, Filter und Detailansicht |
 | `datenschutz.html` | Datenschutz & Impressum |
 | `CNAME` | Domain endr-it.ch für GitHub Pages (nicht löschen) |
@@ -53,6 +54,8 @@ In `js/projects.js` einen Block kopieren und anpassen:
   en: { title: 'Website for Bakery Muster', summary: '…', text: '…' }   // optional
 },
 ```
+
+Danach `node tests/projekte-html.mjs` ausführen: Das Skript schreibt die Karten fest ins HTML, damit Google sie auch ohne JavaScript liest.
 
 Bilder am besten 1600 × 1200 px als `.webp` oder `.jpg` nach `assets/projekte/`.
 Das Raster ordnet sich automatisch an (gross/mittel, dann drei nebeneinander, dann gespiegelt).

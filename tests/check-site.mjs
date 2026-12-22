@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { vergleich } from './projekte-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const abs = (p) => path.join(ROOT, p);
@@ -30,6 +31,9 @@ function loadProjects() {
   return ctx.window.PROJECTS || [];
 }
 
+// Leistungsseiten für die Region (seit 2026-12-22)
+const SEITEN = ['it-support-aarau.html', 'webdesign-aarau.html', 'social-media-aarau.html'];
+
 const checks = {
   noBuchs() {
     const fails = [];
@@ -46,7 +50,7 @@ const checks = {
         if (r === 'datenschutz.html' && line.includes('Trieschweg 39')) return;
         if (r === 'index.html' && line.includes('"addressLocality": "Buchs"')) return;
         // Seit 2026-12: Standort «Buchs AG» bewusst im sichtbaren Text der Startseite (lokale Sichtbarkeit)
-        if ((r === 'index.html' || r === 'js/i18n.js') && /\bBuchs AG\b/.test(line)) return;
+        if ((r === 'index.html' || r === 'js/i18n.js' || SEITEN.includes(r)) && /\bBuchs AG\b/.test(line)) return;
         if (r === 'llms.txt' && line.startsWith('- Adresse:')) return;
         fails.push(`${r}:${i + 1}: ${line.trim().slice(0, 90)}`);
       });
@@ -155,6 +159,36 @@ const checks = {
     if (social !== 1) fails.push(`social-Beispiele: ${social}, erwartet 1`);
     if (it !== 2) fails.push(`it-Beispiele: ${it}, erwartet 2`);
     return fails;
+  },
+  leistungsseiten() {
+    const fails = [];
+    const seen = {};
+    const sitemap = read('sitemap.xml');
+    for (const f of SEITEN) {
+      if (!exists(f)) { fails.push(`${f} fehlt`); continue; }
+      const html = read(f);
+      const url = `https://endr-it.ch/${f}`;
+      if (!html.includes(`<link rel="canonical" href="${url}">`)) fails.push(`${f}: canonical falsch`);
+      if (!sitemap.includes(`<loc>${url}</loc>`)) fails.push(`${f}: fehlt in sitemap.xml`);
+      if ((html.match(/<h1\b/g) || []).length !== 1) fails.push(`${f}: nicht genau eine h1`);
+      if (/ß/.test(html)) fails.push(`${f}: enthält ß`);
+      for (const [k, re] of [['title', /<title>([^<]+)/], ['description', /name="description" content="([^"]+)/]]) {
+        const v = (html.match(re) || [])[1];
+        if (!v) fails.push(`${f}: ${k} fehlt`);
+        else if (seen[k + v]) fails.push(`${f}: ${k} wie in ${seen[k + v]}`);
+        seen[k + v] = f;
+      }
+      for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+      for (const m of html.matchAll(/(?:href|src|srcset)="((?!https?:|tel:|mailto:|#)[^"]+)"/g)) {
+        const p = m[1].split('#')[0];
+        if (!exists(p)) fails.push(`${f}: Datei fehlt ${p}`);
+      }
+      for (const von of ['index.html', 'projekte.html']) if (!read(von).includes(`href="${f}"`)) fails.push(`${von}: kein Link auf ${f}`);
+    }
+    return fails;
+  },
+  projekteHtml() {
+    return vergleich().filter((v) => v.ist !== v.soll).map((v) => `${v.file}: Projektkarten veraltet, node tests/projekte-html.mjs ausführen`);
   },
   // Redesign 2026-12-16
   fontsLocal() {

@@ -114,6 +114,13 @@
       history.replaceState(null, '', location.pathname + '#kontakt');
     }
   }
+  // Thema, das auf einer Leistungsseite gewählt wurde
+  try {
+    const thema = sessionStorage.getItem('endrit-thema');
+    sessionStorage.removeItem('endrit-thema');
+    const r = form && ['it', 'web', 'social'].includes(thema) && form.querySelector(`input[value="${thema}"]`);
+    if (r) r.checked = true;
+  } catch (e) {}
   $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
     const r = form && form.querySelector(`input[value="${a.dataset.pick}"]`);
     if (r) r.checked = true;

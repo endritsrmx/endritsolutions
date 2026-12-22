@@ -10,6 +10,11 @@ window.SITE = (() => {
   /* ---------- Sprache ---------- */
   $$('.lang button').forEach(b => b.addEventListener('click', () => I.set(b.dataset.lang)));
 
+  /* ---------- Thema von einer Leistungsseite ins Formular mitnehmen ---------- */
+  $$('[data-thema]').forEach(a => a.addEventListener('click', () => {
+    try { sessionStorage.setItem('endrit-thema', a.dataset.thema); } catch (e) {}
+  }));
+
   /* ---------- Smooth Scroll ---------- */
   let lenis = null;
   if (!reduced && window.Lenis) {

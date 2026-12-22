@@ -19,6 +19,9 @@ Eine feste Ansprechperson für drei Bereiche. Antwort innerhalb Minuten.
 ## Seiten
 
 - [Startseite](https://endr-it.ch/): Leistungen, Ablauf, häufige Fragen, Über mich und Kontakt
+- [IT-Support Aarau](https://endr-it.ch/it-support-aarau.html): Hilfe bei Computer, WLAN, Viren, Datenrettung und Backups, Hausbesuche und Fernwartung
+- [Webdesign Aarau](https://endr-it.ch/webdesign-aarau.html): neue Websites und Redesign, mit Demos
+- [Social Media Aarau](https://endr-it.ch/social-media-aarau.html): Instagram und TikTok für Betriebe
 - [Projekte](https://endr-it.ch/projekte.html): Websites, IT-Einrichtungen und Social-Media-Auftritte (einige davon als «Konzept» gekennzeichnet)
 - [Datenschutz & Impressum](https://endr-it.ch/datenschutz.html): Betreiber, Adresse und Datenschutz
 

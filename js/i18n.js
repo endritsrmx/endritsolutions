@@ -16,7 +16,8 @@ window.I18N = (() => {
       s2a: 'Responsive für Handy, Tablet, Desktop', s2b: 'Redesign bestehender Seiten', s2c: 'SEO-Grundlagen', s2d: 'Ein Jahr Wartung inklusive',
       s3p: 'Für Betriebe, die gute Arbeit machen, aber keine Zeit für Instagram und TikTok haben.',
       s3a: 'Profile aufsetzen und verbessern', s3b: 'Posts planen und veröffentlichen', s3c: 'Laufende Betreuung',
-      ask: 'Dazu anfragen',
+      ask: 'Dazu anfragen', more1: 'Mehr zum IT-Support in Aarau', more2: 'Mehr zum Webdesign in Aarau', more3: 'Mehr zu Social Media in Aarau',
+      f1: 'IT-Support Aarau', f2: 'Webdesign Aarau', f3: 'Social Media Aarau',
       workTitle: 'Ausgewählte Projekte', workAll: 'Alle Projekte',
       stepsTitle: 'So läuft’s ab.',
       st1: 'Melde dich', st1p: 'Per Formular, Mail, Telefon oder WhatsApp. Beschreib kurz, was nicht läuft oder was du vorhast.',
@@ -68,7 +69,8 @@ window.I18N = (() => {
       s2a: 'Responsive on phone, tablet, desktop', s2b: 'Redesign of existing sites', s2c: 'SEO basics', s2d: 'One year of maintenance included',
       s3p: 'For businesses that do great work but have no time for Instagram and TikTok.',
       s3a: 'Set up and improve profiles', s3b: 'Plan and publish posts', s3c: 'Ongoing management',
-      ask: 'Ask about this',
+      ask: 'Ask about this', more1: 'More on IT support in Aarau (in German)', more2: 'More on web design in Aarau (in German)', more3: 'More on social media in Aarau (in German)',
+      f1: 'IT support Aarau', f2: 'Web design Aarau', f3: 'Social media Aarau',
       workTitle: 'Selected projects', workAll: 'All projects',
       stepsTitle: 'How it works.',
       st1: 'Get in touch', st1p: 'By form, email, phone or WhatsApp. Briefly describe what isn’t working or what you have in mind.',
@@ -110,7 +112,8 @@ window.I18N = (() => {
   const subs = [];
   let lang = 'de';
   try { lang = localStorage.getItem('endrit-lang') || 'de'; } catch (e) {}
-  if (!T[lang]) lang = 'de';
+  // Leistungsseiten gibt es nur auf Deutsch: dort die gespeicherte Sprache nicht anwenden
+  if (!T[lang] || document.documentElement.hasAttribute('data-nur-de')) lang = 'de';
 
   function apply(l) {
     lang = l;
