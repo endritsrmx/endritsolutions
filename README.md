@@ -40,16 +40,12 @@ Eigene Seite ohne Navigation, sieben Schritte. **Zeiten, Ferien, Auswahltexte un
 Das Formular fragt Termine an, es prüft keinen Kalender: Zwei Personen können dieselbe Zeit wählen.
 Hast du einen Termin zugesagt, trage ihn in `lib/booking-config.js` unter `vergeben` ein. Er erscheint dann rot als «Ausgebucht».
 
-**Versand heute:** über FormSubmit, ohne Captcha. FormSubmit verschickt dabei keine Bestätigung an den Kunden.
+**Versand:** über die Mail-Route im Vercel-Projekt `endrit-termin` (https://endrit-termin.vercel.app) mit Resend. Die Website selbst liegt weiterhin auf GitHub Pages.
 
-**Umstellen auf Vercel und Resend:**
-
-1. Bei Resend die Domain `endr-it.ch` hinzufügen und die angezeigten DNS-Einträge bei Infomaniak eintragen. Die bestehenden MX- und SPF-Einträge der Hauptdomain nicht ändern.
-2. Bei Vercel dieses Repo importieren (Framework «Other») und unter Environment Variables setzen:
-   `RESEND_API_KEY` und, sobald die Domain verifiziert ist, `MAIL_FROM` = `endrIT Solutions <termin@endr-it.ch>`.
-3. Bei Vercel die Domain `termin.endr-it.ch` hinzufügen und den angezeigten CNAME bei Infomaniak eintragen. `endr-it.ch` bleibt bei GitHub Pages.
-4. In `lib/booking-config.js` setzen: `VERSAND_URL = 'https://termin.endr-it.ch/api/termin-anfrage'`.
-5. In `datenschutz.html` beim Termin- und Anfrageformular FormSubmit durch Vercel und Resend ersetzen.
+- Umgebungsvariablen bei Vercel: `RESEND_API_KEY` (geheim, nie ins Repo) und `MAIL_FROM` = `endrIT Solutions <termin@endr-it.ch>`.
+- DNS bei Infomaniak für Resend: `resend._domainkey` (DKIM), `rsend` und `send` (CNAME). Die MX- und SPF-Einträge der Hauptdomain nicht ändern.
+- **Wichtig:** Das Vercel-Projekt ist nicht mit GitHub verbunden. Änderungen an `lib/`, `api/`, `termin/` oder `middleware.js` müssen nach dem Push auch bei Vercel veröffentlicht werden (`vercel deploy --prod`), sonst lehnt der Server neue Uhrzeiten ab.
+- Notlösung bei einem Ausfall: `VERSAND_URL` in `lib/booking-config.js` leeren, dann läuft der Versand über FormSubmit (langsam, ohne Bestätigung an den Kunden).
 
 Prüfen: `npm install`, dann `npm test`. Einen Build gibt es nicht.
 

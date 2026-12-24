@@ -1,0 +1,15 @@
+# Auf Vercel läuft nur das Terminformular. Die Website selbst bleibt auf GitHub Pages.
+/demo
+/docs
+/tests
+/assets/projekte
+/*.html
+/.claude
+/.superpowers
+/whatsapp-katalog
+/instagram-visitenkarte
+/node_modules
+.env*
+.DS_Store
+/CNAME
+/sitemap.xml

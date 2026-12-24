@@ -267,7 +267,9 @@ async function uebermitteln(a) {
   if (sendet) return;
   anfrage = a; sendet = true; fertig = true;
   const name = vorname(a.name), termin = a.modus === 'termin';
-  status(`Danke ${name}, deine Anfrage ist unterwegs.`, 'Die Übermittlung läuft und kann bis zu einer Minute dauern. Lass die Seite so lange offen.', { laeuft: true });
+  status(`Danke ${name}, deine Anfrage ist unterwegs.`, VERSAND_URL
+    ? 'Die Übermittlung läuft, das dauert nur einen Moment.'
+    : 'Die Übermittlung läuft und kann bis zu einer Minute dauern. Lass die Seite so lange offen.', { laeuft: true });
   zeigeUebersicht(a);
   try {
     await senden(a);

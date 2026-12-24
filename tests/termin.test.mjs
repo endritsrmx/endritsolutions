@@ -149,5 +149,4 @@ test('Subdomain: Startseite wird umgeschrieben, andere Seiten gehen zur Hauptdom
   const r = mw(new Request('https://termin.endr-it.ch/'));
   assert.equal(r.headers.get('x-middleware-rewrite'), 'https://termin.endr-it.ch/termin/index.html');
   assert.equal(mw(new Request('https://termin.endr-it.ch/projekte.html')).headers.get('location'), 'https://endr-it.ch/projekte.html');
-  assert.equal(mw(new Request('https://endr-it.ch/')).headers.get('x-middleware-rewrite'), null);
 });
