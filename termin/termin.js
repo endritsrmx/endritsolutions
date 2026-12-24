@@ -52,10 +52,9 @@ function vor() {
   history.pushState({ schritt: naechster }, '');
   zeige(naechster);
 }
-zurueck.addEventListener('click', () => { if (!sendet) history.back(); });
+zurueck.addEventListener('click', () => history.back());
 addEventListener('popstate', (e) => {
   if (fertig) return;
-  if (sendet) { history.pushState({ schritt }, ''); return; }
   // Nie weiter springen als bis zum ersten unvollständigen Schritt
   const ziel = Math.min(e.state?.schritt ?? 0, ablauf().length - 1);
   const offen = ablauf().findIndex((n, i) => i < ziel && pruefung[n]());
@@ -236,10 +235,9 @@ async function senden(a) {
   if (!ok) throw Object.assign(new Error('Versand'), { status: antwort.status, code: json.fehler });
 }
 function fehlertext(err) {
-  if (err.name === 'TimeoutError') return 'Der Mail-Dienst hat nicht geantwortet. Deine Anfrage ist möglicherweise trotzdem angekommen. Schreib mir zur Sicherheit kurz auf WhatsApp: +41 79 799 36 24.';
-  if (err.status === 429) return 'Das waren gerade viele Anfragen. Warte ein paar Minuten und sende dann nochmals.';
-  if (err.code === 'termin') return 'Diese Zeit ist nicht mehr frei. Geh zurück und wähle bitte eine andere.';
-  return `Das Senden hat nicht geklappt. Deine Angaben sind noch da: Versuch es nochmals oder schreib mir an ${KONTAKT.mail}.`;
+  if (err.name === 'TimeoutError') return ['ich habe noch keine Bestätigung für deine Anfrage.', 'Der Mail-Dienst antwortet nicht. Vielleicht ist sie trotzdem angekommen. Schick sie mir zur Sicherheit per WhatsApp, der Text ist schon ausgefüllt.'];
+  if (err.status === 429) return ['das waren gerade viele Anfragen.', 'Warte ein paar Minuten und sende dann nochmals, oder schick mir die Anfrage per WhatsApp.'];
+  return ['deine Anfrage konnte nicht gesendet werden.', 'Versuch es nochmals oder schick sie mir per WhatsApp, der Text ist schon ausgefüllt.'];
 }
 async function absenden() {
   const wert = (id) => $(`#${id}`).value.trim();
@@ -254,45 +252,60 @@ async function absenden() {
     zeit: zustand.modus === 'termin' ? zustand.zeit : null,
     ...Object.fromEntries(['name', 'email', 'telefon', 'website', 'beschreibung', 'firma_fax'].map((id) => [id, wert(id)])),
   };
-  const text = weiter.textContent;
-  sendet = true; form.setAttribute('aria-busy', 'true');
-  weiter.setAttribute('aria-disabled', 'true'); weiter.textContent = 'Wird gesendet …';
-  const hinweis = setTimeout(() => { $('#warten').textContent = 'Das Senden kann bis zu einer Minute dauern. Lass die Seite bitte offen.'; }, 4000);
-  try {
-    await senden(a);
-    bestaetigen(a);
-  } catch (err) {
-    weiter.textContent = text;
-    meldung.textContent = fehlertext(err);
-  } finally {
-    clearTimeout(hinweis); $('#warten').textContent = '';
-    sendet = false; form.removeAttribute('aria-busy'); weiter.removeAttribute('aria-disabled');
-  }
+  uebermitteln(a);
 }
 
-/* ---------- Schritt 7: Bestätigung ---------- */
-function bestaetigen(a) {
-  fertig = true;
+/* ---------- Schritt 7: Übersicht erscheint sofort, das Senden läuft im Hintergrund ---------- */
+let anfrage = null;
+function status(titel, text, { laeuft = false, fehler = false } = {}) {
+  $('#h-danke').textContent = titel;
+  $('#danke-text').textContent = text;
+  $('#laeuft').hidden = !laeuft;
+  $('#rettung').hidden = !fehler;
+}
+async function uebermitteln(a) {
+  if (sendet) return;
+  anfrage = a; sendet = true; fertig = true;
+  const name = vorname(a.name), termin = a.modus === 'termin';
+  status(`Danke ${name}, deine Anfrage ist unterwegs.`, 'Die Übermittlung läuft und kann bis zu einer Minute dauern. Lass die Seite so lange offen.', { laeuft: true });
+  zeigeUebersicht(a);
+  try {
+    await senden(a);
+    status(`Danke ${name}, ich habe deine Anfrage erhalten und melde mich in Kürze bei dir.`, termin
+      ? `Dein Wunschtermin: ${datumLang(a.datum)}, ${a.zeit}\u00a0Uhr. Er gilt, sobald ich ihn dir bestätigt habe.`
+      : 'Meistens dauert das nur ein paar Minuten.');
+  } catch (err) {
+    if (err.code === 'termin') { zurueckZumTermin(); return; }
+    const [titel, text] = fehlertext(err);
+    const zeilen = [...auswahlZeilen(a), ...kontaktZeilen(a)].map(([k, v]) => `${k}: ${v}`).join('\n');
+    $('#per-whatsapp').href = `${KONTAKT.whatsapp}?text=${encodeURIComponent(`Hallo Endrit, hier ist meine Anfrage:\n\n${zeilen}`)}`;
+    status(`${name}, ${titel}`, text, { fehler: true });
+  } finally { sendet = false; }
+}
+function zeigeUebersicht(a) {
   form.hidden = true;
   $('.t-steps').hidden = true;
   $('#balken').style.transform = 'scaleX(1)';
-  $('#h-danke').textContent = `Danke ${vorname(a.name)}, ich habe deine Anfrage erhalten und melde mich in Kürze bei dir.`;
-  const termin = a.modus === 'termin';
-  $('#danke-text').textContent = termin
-    ? `Dein Wunschtermin: ${datumLang(a.datum)}, ${a.zeit} Uhr. Er gilt, sobald ich ihn dir bestätigt habe.`
-    : 'Meistens dauert das nur ein paar Minuten.';
   liste($('#danke-liste'), [...auswahlZeilen(a), ...kontaktZeilen(a)]);
-  $('#ics').hidden = !termin;
-  if (termin) $('#ics').addEventListener('click', () => {
-    const url = URL.createObjectURL(new Blob([ics(a)], { type: 'text/calendar;charset=utf-8' }));
-    const link = Object.assign(document.createElement('a'), { href: url, download: `endrit-termin-${datumKurz(a.datum)}.ics` });
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  });
+  $('#ics').hidden = a.modus !== 'termin';
   $('#danke').hidden = false;
   scrollTo(0, 0);
   $('#h-danke').focus({ preventScroll: true });
 }
+function zurueckZumTermin() {
+  fertig = false;
+  $('#danke').hidden = true; form.hidden = false; $('.t-steps').hidden = false;
+  zustand.zeit = null;
+  zeige(ablauf().indexOf('termin'));
+  history.replaceState({ schritt }, '');
+  meldung.textContent = 'Diese Zeit ist nicht mehr frei. Wähle bitte eine andere.';
+}
+$('#nochmals').addEventListener('click', () => uebermitteln(anfrage));
+$('#ics').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([ics(anfrage)], { type: 'text/calendar;charset=utf-8' }));
+  Object.assign(document.createElement('a'), { href: url, download: `endrit-termin-${datumKurz(anfrage.datum)}.ics` }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+});
 
 /* ---------- Start ---------- */
 form.reset();   // Browser stellen beim Neuladen sonst alte Haken wieder her

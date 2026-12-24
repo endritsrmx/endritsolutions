@@ -107,15 +107,18 @@
 
       <div class="t-end">
         <p class="t-meldung" id="meldung" role="alert"></p>
-        <p class="t-warten" id="warten" role="status"></p>
         <button class="btn btn--primary t-weiter" type="submit" id="weiter">Weiter</button>
       </div>
     </form>
 
     <section id="danke" aria-labelledby="h-danke" hidden>
       <h1 class="t-title" id="h-danke" tabindex="-1"></h1>
-      <p class="t-sub" id="danke-text"></p>
-      <button class="btn btn--primary" type="button" id="ics" hidden>Termin in Kalender speichern (.ics)</button>
+      <p class="t-sub" role="status"><i class="px px--blink" id="laeuft" aria-hidden="true"></i><span id="danke-text"></span></p>
+      <div class="t-rettung" id="rettung" hidden>
+        <a class="btn btn--primary" id="per-whatsapp" href="https://wa.me/41797993624" target="_blank" rel="noopener">Per WhatsApp senden</a>
+        <button class="btn t-btn-linie" type="button" id="nochmals">Nochmals senden</button>
+      </div>
+      <button class="btn t-btn-linie" type="button" id="ics" hidden>Termin in Kalender speichern (.ics)</button>
       <dl class="t-liste" id="danke-liste" aria-label="Deine Angaben"></dl>
       <p class="t-direkt">Eilt es? Schreib mir auf <a class="link" href="https://wa.me/41797993624" target="_blank" rel="noopener">WhatsApp</a> oder an <a class="link" href="mailto:info@endr-it.ch">info@endr-it.ch</a>.</p>
     </section>
