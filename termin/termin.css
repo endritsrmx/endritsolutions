@@ -111,7 +111,8 @@
 /* Weiter-Knopf: am Handy immer unten in Reichweite */
 .t-end { margin-top: 2.25rem; }
 .t-meldung { margin: 0 0 .9rem; font-size: .9688rem; color: #B3261E; }
-.t-meldung:empty { display: none; }
+.t-warten { margin: 0 0 .9rem; font-size: .9688rem; color: var(--muted); }
+.t-meldung:empty, .t-warten:empty { display: none; }
 .t-weiter { min-width: 12rem; }
 .t-weiter[aria-disabled] { opacity: .6; cursor: progress; }
 

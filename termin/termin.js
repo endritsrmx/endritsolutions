@@ -227,13 +227,16 @@ async function senden(a) {
   }
   const antwort = await fetch(url, {
     method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(daten), signal: AbortSignal.timeout(30000),
+    body: JSON.stringify(daten),
+    // FormSubmit braucht oft 30 bis 60 Sekunden für die Antwort. keepalive: läuft weiter, auch wenn die Seite geschlossen wird
+    keepalive: true, signal: AbortSignal.timeout(VERSAND_URL ? 30000 : 90000),
   });
   const json = await antwort.json().catch(() => ({}));
   const ok = antwort.ok && String(json.success ?? json.ok) === 'true';
   if (!ok) throw Object.assign(new Error('Versand'), { status: antwort.status, code: json.fehler });
 }
 function fehlertext(err) {
+  if (err.name === 'TimeoutError') return 'Der Mail-Dienst hat nicht geantwortet. Deine Anfrage ist möglicherweise trotzdem angekommen. Schreib mir zur Sicherheit kurz auf WhatsApp: +41 79 799 36 24.';
   if (err.status === 429) return 'Das waren gerade viele Anfragen. Warte ein paar Minuten und sende dann nochmals.';
   if (err.code === 'termin') return 'Diese Zeit ist nicht mehr frei. Geh zurück und wähle bitte eine andere.';
   return `Das Senden hat nicht geklappt. Deine Angaben sind noch da: Versuch es nochmals oder schreib mir an ${KONTAKT.mail}.`;
@@ -254,6 +257,7 @@ async function absenden() {
   const text = weiter.textContent;
   sendet = true; form.setAttribute('aria-busy', 'true');
   weiter.setAttribute('aria-disabled', 'true'); weiter.textContent = 'Wird gesendet …';
+  const hinweis = setTimeout(() => { $('#warten').textContent = 'Das Senden kann bis zu einer Minute dauern. Lass die Seite bitte offen.'; }, 4000);
   try {
     await senden(a);
     bestaetigen(a);
@@ -261,6 +265,7 @@ async function absenden() {
     weiter.textContent = text;
     meldung.textContent = fehlertext(err);
   } finally {
+    clearTimeout(hinweis); $('#warten').textContent = '';
     sendet = false; form.removeAttribute('aria-busy'); weiter.removeAttribute('aria-disabled');
   }
 }
