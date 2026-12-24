@@ -74,7 +74,15 @@
 .t-cal button small { position: absolute; inset: auto 0 .2rem; font-size: .625rem; line-height: 1; font-weight: 500; }
 .t-cal button[aria-current] { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
 .t-cal button:disabled, .t-zeiten button:disabled { border-color: transparent; color: rgba(20, 16, 42, .34); font-weight: 400; cursor: default; }
-.t-zeiten button:disabled { text-decoration: line-through; }
+.t-zeiten button[data-status="vorbei"] { text-decoration: line-through; }
+/* Rot: Umriss = nicht verfügbar, gefüllt = ausgebucht */
+.t-cal button[data-status="zu"] { color: #B3261E; border-color: rgba(179, 38, 30, .35); }
+.t-cal button[data-status="ausgebucht"], .t-zeiten button[data-status="vergeben"] { color: #B3261E; border-color: transparent; background: rgba(179, 38, 30, .12); }
+.t-zeiten button small { display: block; font-size: var(--fs-xs); line-height: 1.2; }
+.t-legende { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .9rem 0 0; font-size: var(--fs-sm); color: #B3261E; }
+.t-legende span { display: inline-flex; align-items: center; gap: .5rem; }
+.t-legende i { width: .75rem; height: .75rem; border: 1px solid rgba(179, 38, 30, .6); }
+.t-legende .ist-voll { border-color: transparent; background: rgba(179, 38, 30, .25); }
 .t-cal button:active:enabled, .t-zeiten button:active:enabled { border-color: var(--violet); }
 .t-cal button[aria-pressed="true"], .t-zeiten button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--paper); }
 .t-zeiten { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 30rem; margin-top: 1rem; }

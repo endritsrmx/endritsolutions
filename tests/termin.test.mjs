@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TERMINE } from '../lib/booking-config.js';
-import { betreff, chf, freieZeiten, heute, ics, kalender, plusTage, wochentag, zeitpunkt } from '../lib/anfrage.js';
+import { betreff, chf, freieZeiten, heute, ics, kalender, plusTage, tagStatus, wochentag, zeitenAm, zeitpunkt } from '../lib/anfrage.js';
 import { mailIntern, mailKunde } from '../lib/mail.js';
 
 // Nächster buchbarer Tag ab jetzt, damit die Tests an jedem Datum laufen
 const tag = kalender().filter((t) => t.frei).at(-1).tag;
 const basis = {
-  leistungen: ['website-neu', 'seo'], ziele: ['kunden'], budget: 2500, modus: 'termin', datum: tag, zeit: '17:30',
+  leistungen: ['website-neu', 'seo'], ziele: ['kunden'], budget: 2500, modus: 'termin', datum: tag, zeit: freieZeiten(tag)[0],
   name: 'Anna Muster', email: 'anna@example.com', telefon: '', website: '', beschreibung: '', firma_fax: '',
 };
 
@@ -27,13 +27,29 @@ test('Zürcher Zeit in Winter und Sommer, auch am Tag der Umstellung', () => {
 
 test('Freie Zeiten: Vorlauf, Sonntag, Sperrtage, 3 Wochen', () => {
   const jetzt = new Date('2026-12-24T09:30:00Z'); // 10:30 in Zürich
-  assert.deepEqual(freieZeiten('2026-12-24', jetzt), ['17:30', '18:30', '19:30']);
+  assert.deepEqual(freieZeiten('2026-12-24', jetzt), ['17:30', '19:30']);
   assert.deepEqual(freieZeiten('2026-12-23', jetzt), []);
   assert.deepEqual(freieZeiten('2026-12-25', jetzt), []);
   assert.deepEqual(freieZeiten('2026-12-27', jetzt), []);
-  assert.deepEqual(freieZeiten('2026-12-28', jetzt), TERMINE.zeiten);
-  assert.deepEqual(freieZeiten('2027-01-14', jetzt), TERMINE.zeiten);
+  assert.deepEqual(freieZeiten('2026-12-28', jetzt), TERMINE.zeiten[1]);
+  assert.deepEqual(freieZeiten('2027-01-14', jetzt), TERMINE.zeiten[4]);
   assert.deepEqual(freieZeiten('2027-01-15', jetzt), []);
+});
+
+test('Tagesstatus: «ausgebucht» nur bei eingetragenen Terminen', () => {
+  const jetzt = new Date('2026-12-24T09:30:00Z'), tag = '2027-01-05';
+  assert.equal(tagStatus('2026-12-30', jetzt), 'zu');       // Mittwoch
+  assert.equal(tagStatus('2026-12-25', jetzt), 'zu');       // Feiertag
+  assert.equal(tagStatus('2026-12-23', jetzt), 'vorbei');
+  assert.equal(tagStatus(tag, jetzt), 'frei');
+  const vorher = TERMINE.vergeben[tag];
+  try {
+    TERMINE.vergeben[tag] = ['12:00'];
+    assert.deepEqual(freieZeiten(tag, jetzt), ['18:30']);
+    assert.equal(zeitenAm(tag, jetzt)[0].status, 'vergeben');
+    TERMINE.vergeben[tag] = ['12:00', '18:30'];
+    assert.equal(tagStatus(tag, jetzt), 'ausgebucht');
+  } finally { if (vorher) TERMINE.vergeben[tag] = vorher; else delete TERMINE.vergeben[tag]; }
 });
 
 test('Kalender besteht an jedem Wochentag aus ganzen Wochen mit freiem Tag in der ersten', () => {
@@ -46,12 +62,12 @@ test('Kalender besteht an jedem Wochentag aus ganzen Wochen mit freiem Tag in de
 });
 
 test('Betreff', () => {
-  assert.equal(betreff({ ...basis, datum: '2027-01-07' }), "[Termin] Anna Muster – CHF 2'500.– (07.01.2027, 17:30)");
+  assert.equal(betreff({ ...basis, datum: '2027-01-07', zeit: '17:30' }), "[Termin] Anna Muster – CHF 2'500.– (07.01.2027, 17:30)");
   assert.equal(betreff({ ...basis, modus: 'anfrage' }), "[Anfrage] Anna Muster – CHF 2'500.–");
 });
 
 test('Kalenderdatei: UTC-Zeiten, CRLF, kurze Zeilen', () => {
-  const d = ics({ ...basis, datum: '2027-01-07' });
+  const d = ics({ ...basis, datum: '2027-01-07', zeit: '17:30' });
   assert.match(d, /DTSTART:20270107T163000Z\r\nDTEND:20270107T165000Z\r\n/);
   assert.match(d, /info@endr-it\.ch/);
   for (const z of d.split('\r\n')) assert.ok(Buffer.byteLength(z) <= 75, z);

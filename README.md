@@ -38,6 +38,7 @@ Eigene Seite ohne Navigation, sieben Schritte. **Zeiten, Ferien, Auswahltexte un
 | `middleware.js` | `termin.endr-it.ch` zeigt direkt das Formular (nur auf Vercel aktiv) |
 
 Das Formular fragt Termine an, es prüft keinen Kalender: Zwei Personen können dieselbe Zeit wählen.
+Hast du einen Termin zugesagt, trage ihn in `lib/booking-config.js` unter `vergeben` ein. Er erscheint dann rot als «Ausgebucht».
 
 **Versand heute:** über FormSubmit, ohne Captcha. FormSubmit verschickt dabei keine Bestätigung an den Kunden.
 

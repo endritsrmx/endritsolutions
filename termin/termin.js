@@ -1,7 +1,7 @@
 /* Termin- & Anfrageformular. Inhalte, Zeiten und Versandweg stehen in /lib/booking-config.js */
-import { BUDGETS, BUDGET_START, KONTAKT, LEISTUNGEN, TERMINE, VERSAND_URL, ZIELE } from '../lib/booking-config.js';
+import { BUDGETS, BUDGET_START, KONTAKT, LEISTUNGEN, VERSAND_URL, ZIELE } from '../lib/booking-config.js';
 import {
-  auswahlZeilen, betreff, chf, datumKurz, datumLang, freieZeiten, ics, kalender, kontaktZeilen, monatJahr, monatKurz, vorname,
+  auswahlZeilen, betreff, chf, datumKurz, datumLang, freieZeiten, ics, kalender, kontaktZeilen, monatJahr, monatKurz, vorname, zeitenAm,
 } from '../lib/anfrage.js';
 
 const $ = (s) => document.querySelector(s);
@@ -145,7 +145,7 @@ function zeichneTage() {
   if (zustand.datum && !freieZeiten(zustand.datum).length) zustand.datum = zustand.zeit = null;
   const monate = [...new Set(tage.map((t) => monatJahr(t.tag)))];
   $('#monat').textContent = monate.length > 1 ? `${monate[0]} bis ${monate.at(-1)}` : monate[0];
-  $('#tage').replaceChildren(...tage.map(({ tag, frei, heute }, i) => {
+  $('#tage').replaceChildren(...tage.map(({ tag, frei, status, heute }, i) => {
     const b = knopf('', tag === zustand.datum, () => {
       if (zustand.datum !== tag) zustand.zeit = null;
       zustand.datum = tag;
@@ -159,9 +159,14 @@ function zeichneTage() {
     if (nr === 1 || i === 0) { const m = document.createElement('small'); m.textContent = monatKurz(tag); b.append(m); }
     b.disabled = !frei;
     if (heute) b.setAttribute('aria-current', 'date');
-    b.setAttribute('aria-label', datumLang(tag));
+    b.dataset.status = status;
+    const zusatz = { zu: ', nicht verfügbar', ausgebucht: ', ausgebucht' }[status] ?? '';
+    b.setAttribute('aria-label', datumLang(tag) + zusatz);
+    b.title = zusatz ? zusatz[2].toUpperCase() + zusatz.slice(3) : '';
     return b;
   }));
+  $('#legende-zu').hidden = !tage.some((t) => t.status === 'zu');
+  $('#legende-voll').hidden = !tage.some((t) => t.status === 'ausgebucht');
   zeichneZeiten();
 }
 function zeichneZeiten() {
@@ -170,13 +175,15 @@ function zeichneZeiten() {
   const frei = freieZeiten(zustand.datum);
   if (!frei.includes(zustand.zeit)) zustand.zeit = null;
   $('#tag-text').textContent = datumLang(zustand.datum);
-  $('#zeiten').replaceChildren(...TERMINE.zeiten.map((z) => {
+  $('#zeiten').replaceChildren(...zeitenAm(zustand.datum).map(({ zeit: z, status }) => {
     const b = knopf(z, z === zustand.zeit, () => {
       zustand.zeit = z;
       meldung.textContent = '';
       $$('#zeiten button').forEach((x) => x.setAttribute('aria-pressed', x === b));
     });
-    b.disabled = !frei.includes(z);
+    b.disabled = status !== 'frei';
+    b.dataset.status = status;
+    if (status === 'vergeben') { const s = document.createElement('small'); s.textContent = 'Ausgebucht'; b.append(s); }
     return b;
   }));
 }
