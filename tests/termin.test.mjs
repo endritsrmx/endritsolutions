@@ -144,6 +144,37 @@ test('Route: Preflight', () => {
   assert.equal(r.headers.get('access-control-allow-headers'), 'Content-Type');
 });
 
+/* ---------- Kontaktformular der Startseite ---------- */
+const { POST: kontaktPOST } = await import('../api/kontakt.js');
+const kontakt = { thema: 'web', name: 'Anna Muster', email: 'anna@example.com', nachricht: 'Guten Tag\nIch brauche <b>Hilfe</b>.', sprache: 'de', firma_fax: '' };
+const rufeKontakt = (daten, kopf = {}) => kontaktPOST(new Request('https://endrit-termin.vercel.app/api/kontakt', {
+  method: 'POST', headers: { origin: 'https://endr-it.ch', 'x-real-ip': `10.0.1.${++ip}`, ...kopf }, body: JSON.stringify(daten),
+}));
+test('Kontakt: Mail an info@ und Bestätigung ohne fremden Text', async () => {
+  process.env.MAIL_FROM = 'endrIT Solutions <termin@endr-it.ch>';
+  assert.equal((await rufeKontakt(kontakt)).status, 200);
+  assert.equal(gesendet.length, 2);
+  const [intern, kunde] = gesendet;
+  assert.equal([intern.to].flat()[0], 'info@endr-it.ch');
+  assert.equal([intern.reply_to].flat()[0], 'anna@example.com');
+  assert.match(intern.subject, /Website/);
+  assert.ok(intern.text.includes('Ich brauche') && !intern.html.includes('<b>Hilfe</b>'));
+  assert.equal([kunde.to].flat()[0], 'anna@example.com');
+  assert.ok(!kunde.text.includes('Ich brauche') && !kunde.html.includes('Ich brauche'));
+});
+test('Kontakt: Bestätigung auf Englisch', async () => {
+  process.env.MAIL_FROM = 'endrIT Solutions <termin@endr-it.ch>';
+  await rufeKontakt({ ...kontakt, sprache: 'en' });
+  assert.match(gesendet[1].text, /^Hi Anna/);
+});
+test('Kontakt: ungültige Angaben, fremde Herkunft und Honigtopf', async () => {
+  for (const daten of [{ ...kontakt, email: 'x' }, { ...kontakt, thema: 'hack' }, { ...kontakt, name: ' ' }, { ...kontakt, nachricht: ' ' }, { ...kontakt, nachricht: 'x'.repeat(5001) }])
+    assert.equal((await rufeKontakt(daten)).status, 422);
+  assert.equal((await rufeKontakt(kontakt, { origin: 'https://boese.example' })).status, 403);
+  assert.equal((await rufeKontakt({ ...kontakt, firma_fax: 'bot' })).status, 200);
+  assert.equal(gesendet.length, 0);
+});
+
 test('Subdomain: Startseite wird umgeschrieben, andere Seiten gehen zur Hauptdomain', async () => {
   const { default: mw } = await import('../middleware.js');
   const r = mw(new Request('https://termin.endr-it.ch/'));

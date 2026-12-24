@@ -21,9 +21,8 @@ Kein Build-Schritt für die Website, alles liegt lokal: Schriften, GSAP, Lenis. 
 
 ## Formular
 
-Anfragen gehen wie bisher über FormSubmit an info@endr-it.ch. Beim Senden öffnet sich ein Fenster mit dem
-Captcha von FormSubmit; danach erhält der Kunde automatisch eine Eingangsbestätigung.
-`gesendet.html` meldet der Seite, dass die Anfrage angekommen ist (nicht löschen).
+Das Kontaktformular auf der Startseite sendet über `api/kontakt.js` im Vercel-Projekt `endrit-termin` an info@endr-it.ch.
+Der Kunde erhält automatisch eine Eingangsbestätigung (Deutsch oder Englisch). Einrichtung und Versand: siehe nächster Abschnitt.
 
 ## Termin- & Anfrageformular (`/termin/`)
 
@@ -34,7 +33,7 @@ Eigene Seite ohne Navigation, sieben Schritte. **Zeiten, Ferien, Auswahltexte un
 | `lib/booking-config.js` | Alles zum Anpassen: Uhrzeiten, Wochentage, gesperrte Tage, Optionen, Versandweg |
 | `termin/` | Seite, Stil und Ablauf |
 | `lib/anfrage.js` | Datum, Beträge, Betreff, Kalenderdatei (Browser und Server) |
-| `api/termin-anfrage.js`, `lib/schema.js`, `lib/mail.js` | Mail-Route mit Resend, Prüfung mit Zod, Mail-Vorlagen (nur auf Vercel aktiv) |
+| `api/`, `lib/route.js`, `lib/schema.js`, `lib/mail.js` | Mail-Routen (Termin und Kontakt) mit Resend, Prüfung mit Zod, Mail-Vorlagen (nur auf Vercel aktiv) |
 | `middleware.js` | `termin.endr-it.ch` zeigt direkt das Formular (nur auf Vercel aktiv) |
 
 Das Formular fragt Termine an, es prüft keinen Kalender: Zwei Personen können dieselbe Zeit wählen.

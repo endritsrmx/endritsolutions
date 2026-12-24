@@ -1,7 +1,6 @@
 # robots.txt für endr-it.ch
 
 # Alle Suchmaschinen (Googlebot, Bingbot usw.) dürfen die ganze Website crawlen.
-# gesendet.html ist absichtlich nicht gesperrt: Sie trägt selbst «noindex», das Google nur sieht, wenn die Seite crawlbar ist.
 User-agent: *
 Allow: /
 
