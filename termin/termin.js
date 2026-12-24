@@ -1,0 +1,291 @@
+/* Termin- & Anfrageformular. Inhalte, Zeiten und Versandweg stehen in /lib/booking-config.js */
+import { BUDGETS, BUDGET_START, KONTAKT, LEISTUNGEN, TERMINE, VERSAND_URL, ZIELE } from '../lib/booking-config.js';
+import {
+  auswahlZeilen, betreff, chf, datumKurz, datumLang, freieZeiten, ics, kalender, kontaktZeilen, monatJahr, monatKurz, vorname,
+} from '../lib/anfrage.js';
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const form = $('#formular'), meldung = $('#meldung'), weiter = $('#weiter'), zurueck = $('#zurueck');
+const zustand = { leistungen: [], ziele: [], budget: BUDGET_START, modus: null, datum: null, zeit: null };
+let schritt = 0, fertig = false, sendet = false;
+
+/* ---------- Ablauf ---------- */
+// Ohne Termin fällt der Schritt «Tag & Uhrzeit» weg
+const ablauf = () => ['leistungen', 'ziele', 'budget', 'modus', ...(zustand.modus === 'anfrage' ? [] : ['termin']), 'kontakt'];
+const pruefung = {
+  leistungen: () => zustand.leistungen.length ? '' : 'Wähle mindestens eine Option aus.',
+  ziele: () => zustand.ziele.length ? '' : 'Wähle mindestens eine Option aus.',
+  budget: () => '',
+  modus: () => zustand.modus ? '' : 'Wähle aus, wie du weitermachen möchtest.',
+  termin: () => {
+    if (!zustand.datum) return 'Wähle zuerst einen Tag aus.';
+    if (!zustand.zeit) return 'Wähle noch eine Uhrzeit aus.';
+    return freieZeiten(zustand.datum).includes(zustand.zeit) ? '' : 'Diese Zeit ist inzwischen vorbei. Wähle bitte eine andere.';
+  },
+  kontakt: () => '',
+};
+
+function zeige(neu, { fokus = true } = {}) {
+  const richtung = neu < schritt ? -1 : 1;
+  schritt = neu;
+  const namen = ablauf(), name = namen[schritt];
+  if (name === 'termin') zeichneTage();
+  if (name === 'kontakt') zeichneKontakt();
+  $$('[data-schritt]').forEach((s) => {
+    s.hidden = s.dataset.schritt !== name;
+    s.style.setProperty('--von', `${richtung * 12}px`);
+  });
+  $('#balken').style.transform = `scaleX(${(schritt + 1) / namen.length})`;
+  $('#stand').textContent = `Schritt ${schritt + 1} von ${namen.length}`;
+  zurueck.hidden = schritt === 0;
+  weiter.textContent = name !== 'kontakt' ? 'Weiter' : zustand.modus === 'termin' ? 'Termin verbindlich anfragen' : 'Anfrage absenden';
+  meldung.textContent = '';
+  if (fokus) {
+    scrollTo(0, 0);
+    $(`#h-${name}`).focus({ preventScroll: true });
+  }
+}
+// Jeder Schritt ist ein Verlaufseintrag, damit auch die Zurück-Geste am Handy funktioniert
+function vor() {
+  const naechster = schritt + 1;
+  history.pushState({ schritt: naechster }, '');
+  zeige(naechster);
+}
+zurueck.addEventListener('click', () => { if (!sendet) history.back(); });
+addEventListener('popstate', (e) => {
+  if (fertig) return;
+  if (sendet) { history.pushState({ schritt }, ''); return; }
+  // Nie weiter springen als bis zum ersten unvollständigen Schritt
+  const ziel = Math.min(e.state?.schritt ?? 0, ablauf().length - 1);
+  const offen = ablauf().findIndex((n, i) => i < ziel && pruefung[n]());
+  zeige(offen === -1 ? ziel : offen);
+});
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (sendet) return;
+  const name = ablauf()[schritt];
+  if (name === 'kontakt') { absenden(); return; }
+  meldung.textContent = pruefung[name]();
+  if (!meldung.textContent) vor();
+});
+
+/* ---------- Schritt 1 und 2: Mehrfachauswahl ---------- */
+function mehrfach(ziel, liste, feld) {
+  for (const { id, text } of liste) {
+    const l = document.createElement('label');
+    l.className = 't-option';
+    l.innerHTML = '<input type="checkbox"><i aria-hidden="true"></i><span></span>';
+    l.querySelector('span').textContent = text;
+    const box = l.querySelector('input');
+    box.name = feld; box.value = id;
+    box.addEventListener('change', () => {
+      zustand[feld] = $$(`input[name="${feld}"]:checked`).map((x) => x.value);
+      meldung.textContent = '';
+    });
+    ziel.append(l);
+  }
+}
+mehrfach($('#leistungen'), LEISTUNGEN, 'leistungen');
+mehrfach($('#ziele'), ZIELE, 'ziele');
+
+/* ---------- Schritt 3: Budget ---------- */
+// Der Regler läuft stufenlos mit dem Finger, die Anzeige springt in sauberen Schritten, beim Loslassen rastet er ein
+const regler = $('#budget'), offen = $('#budget-offen'), max = BUDGETS.length - 1;
+regler.min = 0; regler.max = max; regler.step = 0.01;
+regler.value = BUDGETS.indexOf(BUDGET_START);
+const stufe = () => Math.round(regler.value);
+function zeichneBudget() {
+  const betrag = BUDGETS[stufe()];
+  zustand.budget = offen.checked ? null : betrag;
+  $('#budget-wert').textContent = chf(betrag);
+  regler.setAttribute('aria-valuetext', betrag === BUDGETS[max] ? `${betrag} Franken oder mehr` : `${betrag} Franken`);
+  regler.style.setProperty('--p', regler.value / max);
+  regler.disabled = offen.checked;
+  $('#budget-box').classList.toggle('ist-aus', offen.checked);
+}
+regler.addEventListener('input', zeichneBudget);
+regler.addEventListener('change', () => { regler.value = stufe(); zeichneBudget(); });
+regler.addEventListener('keydown', (e) => {
+  const i = stufe();
+  const neu = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, PageUp: i + 4, PageDown: i - 4, Home: 0, End: max }[e.key];
+  if (neu === undefined) return;
+  e.preventDefault();
+  regler.value = Math.min(max, Math.max(0, neu));
+  zeichneBudget();
+});
+offen.addEventListener('change', zeichneBudget);
+
+/* ---------- Schritt 4: Termin oder Anfrage ---------- */
+$$('input[name="modus"]').forEach((r) => r.addEventListener('change', () => {
+  zustand.modus = r.value;
+  meldung.textContent = '';
+  const n = ablauf().length;
+  $('#stand').textContent = `Schritt ${schritt + 1} von ${n}`;
+  $('#balken').style.transform = `scaleX(${(schritt + 1) / n})`;
+}));
+$('#ohne-termin').addEventListener('click', () => {
+  zustand.modus = 'anfrage';
+  $('input[name="modus"][value="anfrage"]').checked = true;
+  // «Kontakt» rückt an die Stelle des Termin-Schritts
+  zeige(ablauf().indexOf('kontakt'));
+});
+
+/* ---------- Schritt 5: Tag und Uhrzeit ---------- */
+function knopf(text, gewaehlt, klick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = text;
+  b.setAttribute('aria-pressed', gewaehlt);
+  b.addEventListener('click', klick);
+  return b;
+}
+function zeichneTage() {
+  const tage = kalender();
+  if (zustand.datum && !freieZeiten(zustand.datum).length) zustand.datum = zustand.zeit = null;
+  const monate = [...new Set(tage.map((t) => monatJahr(t.tag)))];
+  $('#monat').textContent = monate.length > 1 ? `${monate[0]} bis ${monate.at(-1)}` : monate[0];
+  $('#tage').replaceChildren(...tage.map(({ tag, frei, heute }, i) => {
+    const b = knopf('', tag === zustand.datum, () => {
+      if (zustand.datum !== tag) zustand.zeit = null;
+      zustand.datum = tag;
+      meldung.textContent = '';
+      $$('#tage button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      zeichneZeiten();
+      $('#zeit-box').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    const nr = Number(tag.slice(8));
+    b.append(String(nr));
+    if (nr === 1 || i === 0) { const m = document.createElement('small'); m.textContent = monatKurz(tag); b.append(m); }
+    b.disabled = !frei;
+    if (heute) b.setAttribute('aria-current', 'date');
+    b.setAttribute('aria-label', datumLang(tag));
+    return b;
+  }));
+  zeichneZeiten();
+}
+function zeichneZeiten() {
+  $('#zeit-box').hidden = !zustand.datum;
+  if (!zustand.datum) return;
+  const frei = freieZeiten(zustand.datum);
+  if (!frei.includes(zustand.zeit)) zustand.zeit = null;
+  $('#tag-text').textContent = datumLang(zustand.datum);
+  $('#zeiten').replaceChildren(...TERMINE.zeiten.map((z) => {
+    const b = knopf(z, z === zustand.zeit, () => {
+      zustand.zeit = z;
+      meldung.textContent = '';
+      $$('#zeiten button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    });
+    b.disabled = !frei.includes(z);
+    return b;
+  }));
+}
+
+/* ---------- Schritt 6: Kontakt ---------- */
+function liste(dl, zeilen) {
+  dl.replaceChildren(...zeilen.map(([k, v]) => {
+    const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = v; div.append(dt, dd);
+    return div;
+  }));
+}
+function zeichneKontakt() {
+  liste($('#uebersicht'), auswahlZeilen(zustand));
+  $('#tel-hinweis').textContent = zustand.modus === 'termin' ? 'empfohlen' : 'optional';
+}
+function feldfehler(id, text) {
+  const f = $(`#${id}`);
+  $(`#f-${id}`).textContent = text;
+  if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+}
+const MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const feldpruefung = {
+  name: (v) => v.length >= 2 ? '' : 'Gib deinen Namen ein.',
+  email: (v) => MAIL.test(v) ? '' : v ? 'Diese E-Mail-Adresse ist unvollständig.' : 'Gib deine E-Mail-Adresse ein.',
+};
+for (const id of ['name', 'email']) $(`#${id}`).addEventListener('input', (e) => {
+  if (e.target.hasAttribute('aria-invalid')) feldfehler(id, feldpruefung[id](e.target.value.trim()));
+});
+
+/* ---------- Versand ---------- */
+async function senden(a) {
+  let url = VERSAND_URL, daten = a;
+  if (!url) {
+    // FormSubmit: gleiche Angaben als Tabelle, ohne Captcha. Die Eingangsbestätigung an den Kunden gibt es erst über die eigene Route.
+    url = `https://formsubmit.co/ajax/${KONTAKT.mail}`;
+    daten = {
+      ...Object.fromEntries([...auswahlZeilen(a), ...kontaktZeilen(a)].filter(([k]) => k !== 'E-Mail')),
+      email: a.email, _replyto: a.email, _subject: betreff(a), _template: 'table', _captcha: 'false', _honey: a.firma_fax,
+    };
+  }
+  const antwort = await fetch(url, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(daten), signal: AbortSignal.timeout(30000),
+  });
+  const json = await antwort.json().catch(() => ({}));
+  const ok = antwort.ok && String(json.success ?? json.ok) === 'true';
+  if (!ok) throw Object.assign(new Error('Versand'), { status: antwort.status, code: json.fehler });
+}
+function fehlertext(err) {
+  if (err.status === 429) return 'Das waren gerade viele Anfragen. Warte ein paar Minuten und sende dann nochmals.';
+  if (err.code === 'termin') return 'Diese Zeit ist nicht mehr frei. Geh zurück und wähle bitte eine andere.';
+  return `Das Senden hat nicht geklappt. Deine Angaben sind noch da: Versuch es nochmals oder schreib mir an ${KONTAKT.mail}.`;
+}
+async function absenden() {
+  const wert = (id) => $(`#${id}`).value.trim();
+  const fehler = ['name', 'email'].filter((id) => { const t = feldpruefung[id](wert(id)); feldfehler(id, t); return t; });
+  meldung.textContent = '';
+  if (fehler.length) { $(`#${fehler[0]}`).focus(); return; }
+  if (zustand.modus === 'termin' && pruefung.termin()) { meldung.textContent = pruefung.termin(); return; }
+
+  const a = {
+    ...zustand,
+    datum: zustand.modus === 'termin' ? zustand.datum : null,
+    zeit: zustand.modus === 'termin' ? zustand.zeit : null,
+    ...Object.fromEntries(['name', 'email', 'telefon', 'website', 'beschreibung', 'firma_fax'].map((id) => [id, wert(id)])),
+  };
+  const text = weiter.textContent;
+  sendet = true; form.setAttribute('aria-busy', 'true');
+  weiter.setAttribute('aria-disabled', 'true'); weiter.textContent = 'Wird gesendet …';
+  try {
+    await senden(a);
+    bestaetigen(a);
+  } catch (err) {
+    weiter.textContent = text;
+    meldung.textContent = fehlertext(err);
+  } finally {
+    sendet = false; form.removeAttribute('aria-busy'); weiter.removeAttribute('aria-disabled');
+  }
+}
+
+/* ---------- Schritt 7: Bestätigung ---------- */
+function bestaetigen(a) {
+  fertig = true;
+  form.hidden = true;
+  $('.t-steps').hidden = true;
+  $('#balken').style.transform = 'scaleX(1)';
+  $('#h-danke').textContent = `Danke ${vorname(a.name)}, ich habe deine Anfrage erhalten und melde mich in Kürze bei dir.`;
+  const termin = a.modus === 'termin';
+  $('#danke-text').textContent = termin
+    ? `Dein Wunschtermin: ${datumLang(a.datum)}, ${a.zeit} Uhr. Er gilt, sobald ich ihn dir bestätigt habe.`
+    : 'Meistens dauert das nur ein paar Minuten.';
+  liste($('#danke-liste'), [...auswahlZeilen(a), ...kontaktZeilen(a)]);
+  $('#ics').hidden = !termin;
+  if (termin) $('#ics').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([ics(a)], { type: 'text/calendar;charset=utf-8' }));
+    const link = Object.assign(document.createElement('a'), { href: url, download: `endrit-termin-${datumKurz(a.datum)}.ics` });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  });
+  $('#danke').hidden = false;
+  scrollTo(0, 0);
+  $('#h-danke').focus({ preventScroll: true });
+}
+
+/* ---------- Start ---------- */
+form.reset();   // Browser stellen beim Neuladen sonst alte Haken wieder her
+regler.value = BUDGETS.indexOf(BUDGET_START);
+zeichneBudget();
+history.replaceState({ schritt: 0 }, '');
+form.hidden = false;
+zeige(0, { fokus: false });

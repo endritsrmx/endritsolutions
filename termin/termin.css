@@ -1,0 +1,140 @@
+/* Termin- & Anfrageformular: nutzt Tokens, Schrift, Logo und Buttons aus /css/style.css */
+.page-termin { min-height: 100svh; display: flex; flex-direction: column; }
+.t-wrap { width: 100%; max-width: 48rem; margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
+
+/* Kopf: Logo, 2px-Linie, Zurück und Schrittanzeige */
+.t-top__bar { display: flex; align-items: center; height: var(--header-h); }
+.t-top__logo { width: 150px; }
+.t-progress { height: 2px; background: var(--line); }
+.t-progress i { display: block; height: 100%; background: var(--violet); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out); }
+.t-steps { display: flex; align-items: center; min-height: 3.5rem; font-size: var(--fs-sm); color: var(--muted); }
+.t-steps p { margin: 0 0 0 auto; font-variant-numeric: tabular-nums; }
+.t-back { min-height: 2.75rem; padding: 0 .75rem; margin-left: -.75rem; background: none; border: 0; cursor: pointer; font-weight: 600; color: var(--ink); transition: color .2s ease; }
+.t-back:active { color: var(--violet); }
+
+.t-main { flex: 1; padding-block: clamp(1.25rem, 5vh, 3rem) 3rem; }
+.t-title { margin: 0; font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem); line-height: 1.04; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.t-title:focus { outline: none; }
+.t-title2 { margin: 2.5rem 0 0; font-size: var(--fs-h3); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+.t-sub { margin: .75rem 0 0; color: var(--muted); }
+.t-sub--klein { margin-top: .35rem; }
+
+/* Ruhiger Übergang: der neue Schritt kommt aus der Richtung, in die man geht */
+@keyframes t-rein { from { opacity: 0; transform: translateX(var(--von, 0)); } }
+#formular > section, #danke { animation: t-rein .32s var(--ease-out); }
+
+/* Auswahl: 1px-Rahmen, der Pixel aus dem Logo ist das Kästchen */
+.t-options, .t-cards { display: grid; gap: .625rem; margin-top: 2rem; }
+.t-options { grid-template-columns: 1fr 1fr; }
+.t-option {
+  position: relative; display: flex; align-items: center; gap: .9rem; min-height: 3.75rem; padding: .75rem 1.1rem; cursor: pointer;
+  border: 1px solid var(--line); font-weight: 500; line-height: 1.3;
+  -webkit-user-select: none; user-select: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.t-option input, .t-check input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.t-option i, .t-check i { flex: none; width: .75rem; height: .75rem; border: 1px solid var(--muted); transition: background-color .18s ease, border-color .18s ease; }
+.t-option:active { border-color: var(--violet); }
+.t-option:has(:checked) { background: var(--violet); border-color: var(--violet); color: var(--paper); }
+.t-option:has(:checked) i { background: var(--cyan); border-color: var(--cyan); }
+.t-option:has(:focus-visible), .t-check:has(:focus-visible) { outline: 2px solid var(--violet); outline-offset: 3px; }
+.t-option--card { align-items: flex-start; padding: 1.4rem 1.25rem; }
+.t-option--card i { margin-top: .4rem; }
+.t-option--card strong { display: block; font-size: 1.1875rem; font-weight: 600; letter-spacing: -.01em; }
+.t-option--card small { display: block; margin-top: .3rem; font-size: var(--fs-sm); font-weight: 400; color: var(--muted); }
+.t-option--card:has(:checked) small { color: rgba(242, 244, 244, .8); }
+
+/* Budget */
+.t-budget { margin-top: 2.5rem; -webkit-user-select: none; user-select: none; transition: opacity .2s ease; }
+.t-budget__wert { display: block; font-size: clamp(2.75rem, 1.6rem + 6vw, 5rem); line-height: 1; font-weight: 700; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-budget.ist-aus { opacity: .32; }
+.t-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.75rem; margin: 1.75rem 0 0; background: none; cursor: grab; touch-action: pan-y; }
+.t-range:active { cursor: grabbing; }
+.t-range:disabled { cursor: not-allowed; }
+.t-range:focus-visible { outline-offset: 0; }
+.t-range::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--violet) calc(var(--p) * 100%), rgba(20, 16, 42, .22) 0); }
+.t-range::-moz-range-track { height: 2px; background: rgba(20, 16, 42, .22); }
+.t-range::-moz-range-progress { height: 2px; background: var(--violet); }
+.t-range::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: calc(-.875rem + 1px); border: 0; border-radius: 0; background: var(--violet); }
+.t-range::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 0; background: var(--violet); }
+.t-budget__enden { display: flex; justify-content: space-between; font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.t-check { position: relative; display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; margin-top: 2rem; cursor: pointer; line-height: 1.35; }
+.t-check:has(:checked) i { background: var(--violet); border-color: var(--violet); }
+
+/* Kalender und Zeiten */
+.t-cal { margin-top: 1.75rem; max-width: 30rem; }
+.t-cal__monat { margin: 0 0 .75rem; font-weight: 600; }
+.t-cal__kopf, .t-cal__tage { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
+.t-cal__kopf { margin-bottom: .35rem; font-size: var(--fs-xs); color: var(--muted); text-align: center; }
+.t-cal button, .t-zeiten button {
+  border: 1px solid var(--line); background: none; padding: 0; cursor: pointer; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.t-cal button { position: relative; min-height: 3rem; }
+.t-cal button small { position: absolute; inset: auto 0 .2rem; font-size: .625rem; line-height: 1; font-weight: 500; }
+.t-cal button[aria-current] { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+.t-cal button:disabled, .t-zeiten button:disabled { border-color: transparent; color: rgba(20, 16, 42, .34); font-weight: 400; cursor: default; }
+.t-zeiten button:disabled { text-decoration: line-through; }
+.t-cal button:active:enabled, .t-zeiten button:active:enabled { border-color: var(--violet); }
+.t-cal button[aria-pressed="true"], .t-zeiten button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--paper); }
+.t-zeiten { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 30rem; margin-top: 1rem; }
+.t-zeiten button { min-height: 3rem; }
+#zeit-box { scroll-margin-bottom: 8rem; }
+.t-wechsel { margin: 2rem 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.t-link { background: none; border: 0; padding: .5rem 0; cursor: pointer; font-size: inherit; text-align: left; }
+
+/* Übersicht und Felder */
+.t-liste { margin: 2rem 0 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+.t-liste > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.t-liste dt { color: var(--muted); }
+.t-liste dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; white-space: pre-line; }
+.t-felder { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.25rem; margin-top: 2rem; }
+.t-feld { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+.t-feld--breit { grid-column: 1 / -1; }
+.t-feld > span { font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; }
+.t-feld small { font-size: inherit; font-weight: 400; color: var(--muted); }
+.t-feld input, .t-feld textarea { width: 100%; font: inherit; font-size: 1.0625rem; color: var(--ink); background: transparent; border: 1px solid rgba(20, 16, 42, .5); border-radius: 0; padding: .8rem .9rem; resize: vertical; transition: border-color .2s ease; }
+.t-feld input:focus, .t-feld textarea:focus { outline: 1px solid var(--violet); outline-offset: 0; border-color: var(--violet); }
+.t-feld [aria-invalid] { border-color: #B3261E; }
+.t-feld em { font-style: normal; font-size: var(--fs-sm); color: #B3261E; }
+.t-feld em:empty { display: none; }
+.t-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Weiter-Knopf: am Handy immer unten in Reichweite */
+.t-end { margin-top: 2.25rem; }
+.t-meldung { margin: 0 0 .9rem; font-size: .9688rem; color: #B3261E; }
+.t-meldung:empty { display: none; }
+.t-weiter { min-width: 12rem; }
+.t-weiter[aria-disabled] { opacity: .6; cursor: progress; }
+
+#danke { margin-top: 1.25rem; }
+#danke .btn { margin-top: 1.75rem; }
+#danke .t-title { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); line-height: 1.12; }
+.t-direkt { margin: 2rem 0 0; }
+.t-foot { padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-sm); color: var(--muted); }
+.t-foot a { text-underline-offset: .25em; }
+
+@media (hover: hover) and (pointer: fine) {
+  .t-back:hover { color: var(--violet); }
+  .t-option:not(:has(:checked)):hover, .t-cal button:enabled:hover, .t-zeiten button:enabled:hover { border-color: var(--ink); }
+  .t-feld input:not(:focus):hover, .t-feld textarea:not(:focus):hover { border-color: var(--ink); }
+}
+@media (max-width: 640px) {
+  .t-top__logo { width: 126px; }
+  .t-options, .t-felder { grid-template-columns: minmax(0, 1fr); }
+  .t-options { gap: .5rem; margin-top: 1.5rem; }
+  .t-option:not(.t-option--card) { min-height: 3.25rem; padding: .6rem .9rem; gap: .75rem; font-size: 1rem; }
+  .t-end { position: sticky; bottom: 0; z-index: 2; margin-inline: calc(var(--gutter) * -1); padding: .9rem var(--gutter) calc(.9rem + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--line); }
+  .t-weiter, #danke .btn { width: 100%; }
+  /* Der Knopf sitzt in jedem Schritt an derselben Stelle, der Footer liegt darunter */
+  .t-main { display: flex; flex-direction: column; min-height: calc(100svh - var(--header-h) - 3.5rem - 2px); padding-block: .75rem 0; }
+  #formular { flex: 1; display: flex; flex-direction: column; }
+  .t-end { margin-top: auto; }
+  #formular > section { padding-bottom: 1.75rem; }
+  .t-liste > div { grid-template-columns: 6rem minmax(0, 1fr); }
+}
+@media (max-width: 360px) { .btn { padding-inline: 1rem; white-space: normal; } }
+@media (prefers-reduced-motion: reduce) {
+  #formular > section, #danke { animation: none; }
+  .t-progress i { transition: none; }
+}

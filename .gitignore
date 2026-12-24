@@ -9,3 +9,10 @@ salt
 .claude/
 whatsapp-katalog/
 instagram-visitenkarte/
+
+# Terminformular (Vercel)
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel/

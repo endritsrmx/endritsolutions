@@ -1,7 +1,7 @@
 # endrIT Solutions – Website
 
 Den ganzen Ordner auf den Webspace hochladen. Fertig.
-Kein Build-Schritt, alles liegt lokal: Schriften, GSAP, Lenis. Es wird nichts an Google oder andere Server übertragen.
+Kein Build-Schritt für die Website, alles liegt lokal: Schriften, GSAP, Lenis. Es wird nichts an Google oder andere Server übertragen.
 
 | Datei | Inhalt |
 |---|---|
@@ -16,13 +16,41 @@ Kein Build-Schritt, alles liegt lokal: Schriften, GSAP, Lenis. Es wird nichts an
 | `assets/logo.svg` | Dein Logo als Vektor (für Briefpapier, Social Media usw.) |
 | `assets/logo-hell.svg` | Logo für dunkle Hintergründe |
 | `demo/` | Klickbare Konzept-Demos (fiktive Marken) |
-| `tests/check-site.mjs` | Prüfskript: `node tests/check-site.mjs` |
+| `termin/` | Termin- & Anfrageformular (siehe unten) |
+| `tests/` | Prüfskripte: `npm test` |
 
 ## Formular
 
 Anfragen gehen wie bisher über FormSubmit an info@endr-it.ch. Beim Senden öffnet sich ein Fenster mit dem
 Captcha von FormSubmit; danach erhält der Kunde automatisch eine Eingangsbestätigung.
 `gesendet.html` meldet der Seite, dass die Anfrage angekommen ist (nicht löschen).
+
+## Termin- & Anfrageformular (`/termin/`)
+
+Eigene Seite ohne Navigation, sieben Schritte. **Zeiten, Ferien, Auswahltexte und Budgetstufen stehen in `lib/booking-config.js`.**
+
+| Datei | Inhalt |
+|---|---|
+| `lib/booking-config.js` | Alles zum Anpassen: Uhrzeiten, Wochentage, gesperrte Tage, Optionen, Versandweg |
+| `termin/` | Seite, Stil und Ablauf |
+| `lib/anfrage.js` | Datum, Beträge, Betreff, Kalenderdatei (Browser und Server) |
+| `api/termin-anfrage.js`, `lib/schema.js`, `lib/mail.js` | Mail-Route mit Resend, Prüfung mit Zod, Mail-Vorlagen (nur auf Vercel aktiv) |
+| `middleware.js` | `termin.endr-it.ch` zeigt direkt das Formular (nur auf Vercel aktiv) |
+
+Das Formular fragt Termine an, es prüft keinen Kalender: Zwei Personen können dieselbe Zeit wählen.
+
+**Versand heute:** über FormSubmit, ohne Captcha. FormSubmit verschickt dabei keine Bestätigung an den Kunden.
+
+**Umstellen auf Vercel und Resend:**
+
+1. Bei Resend die Domain `endr-it.ch` hinzufügen und die angezeigten DNS-Einträge bei Infomaniak eintragen. Die bestehenden MX- und SPF-Einträge der Hauptdomain nicht ändern.
+2. Bei Vercel dieses Repo importieren (Framework «Other») und unter Environment Variables setzen:
+   `RESEND_API_KEY` und, sobald die Domain verifiziert ist, `MAIL_FROM` = `endrIT Solutions <termin@endr-it.ch>`.
+3. Bei Vercel die Domain `termin.endr-it.ch` hinzufügen und den angezeigten CNAME bei Infomaniak eintragen. `endr-it.ch` bleibt bei GitHub Pages.
+4. In `lib/booking-config.js` setzen: `VERSAND_URL = 'https://termin.endr-it.ch/api/termin-anfrage'`.
+5. In `datenschutz.html` beim Termin- und Anfrageformular FormSubmit durch Vercel und Resend ersetzen.
+
+Prüfen: `npm install`, dann `npm test`. Einen Build gibt es nicht.
 
 ## Konzeptprojekte
 

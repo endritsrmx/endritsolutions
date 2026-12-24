@@ -1,0 +1,16 @@
+{
+  "name": "endrit-solutions",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node tests/check-site.mjs && node --test tests/termin.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.8",
+    "resend": "^6.51.2",
+    "zod": "^4.6.7"
+  }
+}
